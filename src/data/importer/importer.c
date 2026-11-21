@@ -210,3 +210,8 @@ char* Environment_get_debug_information_for_import(Environment* env){
 	sprintf(tmp, ")");
 	return ret;
 }
+
+Path2IriArray* Environment_get_local_import_location(Environment* env){
+	CallbackConfig* cfg = Environment_get_importer_CallbackConfig(env);
+	return CallbackConfig_get_all_path2iri(cfg);
+}

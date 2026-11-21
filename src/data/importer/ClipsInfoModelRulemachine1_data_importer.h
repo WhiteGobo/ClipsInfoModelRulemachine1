@@ -7,8 +7,20 @@ typedef struct s_DataDescription {
 	char* format;
 } DataDescription;
 
+typedef struct s_Path2Iri {
+	char* path;
+	char* iri;
+} Path2Iri;
+typedef struct s_Path2IriArray {
+	size_t len;
+	Path2Iri* contents;
+} Path2IriArray;
+
 int Environment_register_ClipsInfoModelRulemachine1_data_importer(Environment*);
 int Environment_add_local_import_location(Environment *env, const char* iri, const char* path);
+
+Path2IriArray* Environment_get_local_import_location(Environment* env);
+void free_Path2IriArray(Path2IriArray*);
 
 int Environment_import_from_file(Environment* env, const char* filepath, const char* entailment);
 int Environment_import_from_data(Environment* env, const char* data, const char* format, const char* entailment);
