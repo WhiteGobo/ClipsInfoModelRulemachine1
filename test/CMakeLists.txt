@@ -1,6 +1,7 @@
 include(CTest)
 add_subdirectory(reroute2stderr)
 add_subdirectory(import)
+add_subdirectory(list)
 
 add_executable(ClipsInfoModelRulemachine1_testdriver
 	testa.c

@@ -33,7 +33,10 @@ Fact* CLIPSValue_new_termlist_as_fact(Environment* env, Multifield* items, CLIPS
         FactBuilderError error;
         FactBuilder *theFB;
 
-	if(items == NULL) return NULL;
+	if(items == NULL){
+		items = EmptyMultifield(env);
+		if(items == NULL) return NULL;
+	}
         theFB = CreateFactBuilder(env, ATOMLISTTEMPLATE);
 	FBPutSlotMultifield(theFB, ATOMLISTSLOTITEMS, items);
 	//CLIPSValue rest_cv = CLIPSValue_from_RIFITerm(env, rest);
