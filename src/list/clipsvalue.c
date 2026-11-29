@@ -44,8 +44,9 @@ Multifield* CLIPSValue_get_termlist(Environment* env, CLIPSValue cv){
 	switch(cv.header->type){
 		case FACT_ADDRESS_TYPE:
 			return Fact_get_termlist(env, cv.factValue);
-		case EXTERNAL_ADDRESS_TYPE:
 		case MULTIFIELD_TYPE:
+			return cv.multifieldValue;
+		case EXTERNAL_ADDRESS_TYPE:
 		default:
 			WriteString(env, STDERR, "CLIPSValue_get_termlist "
 					"not implemented for:");

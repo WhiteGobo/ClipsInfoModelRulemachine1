@@ -11,3 +11,5 @@ add_test(NAME "${testname}"
 	COMMAND ClipsInfoModelRulemachine1_test_list_00
 )
 set_property(TEST "${testname}" PROPERTY LABELS "ClipsInfoModelRulemachine1")
+
+include(test01.cmake)
