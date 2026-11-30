@@ -148,7 +148,11 @@ Literal* Literal_new(const char* value, const char* datatype){
 
 
 Literal* Literal_new_iri(const char* x, size_t l){
+	if(x == NULL) return NULL;
 	Literal* ret;
+	if(l == 0){
+		l = strlen(x);
+	}
 	ret = malloc(sizeof(Literal));
 	if (ret == NULL){
 		fprintf(stderr, "CRITICAL ERROR: malloc failed\n");
