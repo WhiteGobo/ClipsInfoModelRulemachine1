@@ -321,5 +321,11 @@
 		"purpose": "test function can-be-imported",
 		"premise": "data92-premise.clp",
 		"query": "data-ok-conclusion.rifps"
+	}, {
+		"name": "data93",
+		"@type": "PositiveEntailment",
+		"purpose": "test CIMR1:load with Atom",
+		"premise": "data93-premise.clp",
+		"query": "data-ok-conclusion.rifps"
 	}]
 }

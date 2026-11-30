@@ -141,7 +141,7 @@ static Multifield* Multifield_from_RIFITermList(Environment* env, RIFITermList* 
 	}
 	multifield_builder = CreateMultifieldBuilder(env, length);
 	for(RIFITermList* tmp = termlist; tmp != NULL; tmp = tmp->rest){
-		term = termlist->first;
+		term = tmp->first;
 		tmp_cv = CLIPSValue_from_RIFITerm(env, cntxt, term);
 		if (tmp_cv.header->type == VOID_TYPE){
 			MBDispose(multifield_builder);
