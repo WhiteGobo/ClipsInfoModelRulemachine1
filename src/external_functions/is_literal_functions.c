@@ -190,7 +190,7 @@ const UDFDescription builtinFunctionList_IsLiteral[] = {
 static void is_hexBinary(Environment *env, UDFContext *udfc, UDFValue *out)
 {
 	bool ret;
-	Literal* value = UDF_get_nth_as_literal(udfc, 1);
+	Literal* value = UDF_get_nth_as_literal(env, udfc, 1);
 	if (value == NULL){
 		ret = false;
 	} else {
@@ -203,7 +203,7 @@ static void is_hexBinary(Environment *env, UDFContext *udfc, UDFValue *out)
 static void is_not_hexBinary(Environment *env, UDFContext *udfc, UDFValue *out)
 {
 	bool ret;
-	Literal* value = UDF_get_nth_as_literal(udfc, 1);
+	Literal* value = UDF_get_nth_as_literal(env, udfc, 1);
 	if (value == NULL){
 		ret = false;
 	} else {
@@ -220,7 +220,7 @@ static void is_not_hexBinary(Environment *env, UDFContext *udfc, UDFValue *out)
 static void is_base64Binary(Environment *env, UDFContext *udfc, UDFValue *out)
 {
 	bool ret;
-	Literal* value = UDF_get_nth_as_literal(udfc, 1);
+	Literal* value = UDF_get_nth_as_literal(env, udfc, 1);
 	if (value == NULL){
 		ret = false;
 	} else {
@@ -232,7 +232,7 @@ static void is_base64Binary(Environment *env, UDFContext *udfc, UDFValue *out)
 static void is_not_base64Binary(Environment *env, UDFContext *udfc, UDFValue *out)
 {
 	bool ret;
-	Literal* value = UDF_get_nth_as_literal(udfc, 1);
+	Literal* value = UDF_get_nth_as_literal(env, udfc, 1);
 	if (value == NULL){
 		ret = false;
 	} else {
@@ -243,7 +243,7 @@ static void is_not_base64Binary(Environment *env, UDFContext *udfc, UDFValue *ou
 
 static void is_anyURI(Environment *env, UDFContext *udfc, UDFValue *out){
 	bool ret;
-	Literal* value = UDF_get_nth_as_literal(udfc, 1);
+	Literal* value = UDF_get_nth_as_literal(env, udfc, 1);
 	if (value == NULL){
 		ret = false;
 	} else {
@@ -259,7 +259,7 @@ static void is_anyURI(Environment *env, UDFContext *udfc, UDFValue *out){
 
 static void is_not_anyURI(Environment *env, UDFContext *udfc, UDFValue *out){
 	bool ret;
-	Literal* value = UDF_get_nth_as_literal(udfc, 1);
+	Literal* value = UDF_get_nth_as_literal(env, udfc, 1);
 	if (value == NULL){
 		ret = false;
 	} else {

@@ -65,7 +65,6 @@ typedef struct s_RetGetNthAsNumber {
 } RetGetNthAsNumber;
 
 struct s_RetExtractTruth extract_truth(Environment* env, UDFContext *udfc, unsigned n);
-Literal* UDF_get_nth_as_literal(UDFContext *udfc, unsigned n);
 RetGetNthAsInt UDF_get_nth_as_int(Environment*, UDFContext *udfc, unsigned n);
 Number UDF_get_nth_as_Number(Environment*, UDFContext *udfc, unsigned n);
 RetGetNthAsNumber UDF_get_nth_as_NumberX(Environment*, UDFContext *udfc, unsigned n);

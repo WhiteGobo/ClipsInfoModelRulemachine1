@@ -120,7 +120,7 @@ static void PlainLiteral_from_string_lang(Environment *env, UDFContext *udfc, UD
 	const char *value, *lang;
 	Literal *ret;
 	out->voidValue = VoidConstant(env);
-	value_lit = UDF_get_nth_as_literal(udfc, 1);
+	value_lit = UDF_get_nth_as_literal(env, udfc, 1);
 	value = Literal_get_value(value_lit);
 	if (value == NULL){
 		fprintf(stderr, "PlainLiteral_from_string_lang failed(value)\n");
@@ -128,7 +128,7 @@ static void PlainLiteral_from_string_lang(Environment *env, UDFContext *udfc, UD
 		return;
 	}
 	if(1 < UDFArgumentCount(udfc)){
-		lang_lit = UDF_get_nth_as_literal(udfc, 2);
+		lang_lit = UDF_get_nth_as_literal(env, udfc, 2);
 		lang = Literal_get_value(lang_lit);
 		if (lang == NULL){
 			fprintf(stderr, "PlainLiteral_from_string_lang failed"
@@ -164,7 +164,7 @@ static void string_from_PlainLiteral(Environment *env, UDFContext *udfc, UDFValu
 	const char *value, *lang;
 	Literal *ret;
 	out->voidValue = VoidConstant(env);
-	value_lit = UDF_get_nth_as_literal(udfc, 1);
+	value_lit = UDF_get_nth_as_literal(env, udfc, 1);
 	value = Literal_get_value(value_lit);
 	if (value == NULL){
 		fprintf(stderr, "PlainLiteral_from_string_lang failed(value)\n");
@@ -194,7 +194,7 @@ static void lang_from_PlainLiteral(Environment *env, UDFContext *udfc, UDFValue 
 	const char *value, *lang;
 	Literal *ret;
 	out->voidValue = VoidConstant(env);
-	value_lit = UDF_get_nth_as_literal(udfc, 1);
+	value_lit = UDF_get_nth_as_literal(env, udfc, 1);
 	value = Literal_get_lang(value_lit);
 	if (value == NULL){
 		ret = Literal_new("", NULL);
@@ -222,9 +222,9 @@ static void PlainLiteral_compare(Environment *env, UDFContext *udfc, UDFValue *o
 	Literal *first_lit, *second_lit;
 	const char *first, *second;
 	out->voidValue = VoidConstant(env);
-	first_lit = UDF_get_nth_as_literal(udfc, 1);
+	first_lit = UDF_get_nth_as_literal(env, udfc, 1);
 	first = Literal_get_value(first_lit);
-	second_lit = UDF_get_nth_as_literal(udfc, 2);
+	second_lit = UDF_get_nth_as_literal(env, udfc, 2);
 	second = Literal_get_value(second_lit);
 	if (first == NULL || second == NULL){
 		fprintf(stderr, "PlainLiteral_from_string_lang failed(value)\n");
@@ -253,7 +253,7 @@ static void matches_language_range(Environment *env, UDFContext *udfc, UDFValue 
 	const char *lang, *range;
 
 	out->lexemeValue = CreateBoolean(env, false);
-	first_lit = UDF_get_nth_as_literal(udfc, 1);
+	first_lit = UDF_get_nth_as_literal(env, udfc, 1);
 	lang = Literal_get_lang(first_lit);
 	if (lang == NULL){
 		free_Literal(first_lit);
@@ -261,7 +261,7 @@ static void matches_language_range(Environment *env, UDFContext *udfc, UDFValue 
 		UDFThrowError(udfc);
 		return;
 	}
-	range_lit = UDF_get_nth_as_literal(udfc, 2);
+	range_lit = UDF_get_nth_as_literal(env, udfc, 2);
 	range = Literal_get_value(range_lit);
 	if (range == NULL){
 		free_Literal(first_lit);

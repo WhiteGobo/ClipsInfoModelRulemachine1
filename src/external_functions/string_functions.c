@@ -78,9 +78,9 @@ static void compare(Environment *env, UDFContext *udfc, UDFValue *out){
 	Literal *first_lit, *second_lit;
 	const char *first, *second;
 	out->voidValue = VoidConstant(env);
-	first_lit = UDF_get_nth_as_literal(udfc, 1);
+	first_lit = UDF_get_nth_as_literal(env, udfc, 1);
 	first = Literal_get_value(first_lit);
-	second_lit = UDF_get_nth_as_literal(udfc, 2);
+	second_lit = UDF_get_nth_as_literal(env, udfc, 2);
 	second = Literal_get_value(second_lit);
 	if (first == NULL || second == NULL){
 		fprintf(stderr, "PlainLiteral_from_string_lang failed(value)\n");
@@ -117,7 +117,7 @@ static void concat(Environment *env, UDFContext *udfc, UDFValue *out){
 		return;
 	}
 	for(size_t i = 0; i < argcount; i++){
-		literals[i] = UDF_get_nth_as_literal(udfc, i+1);
+		literals[i] = UDF_get_nth_as_literal(env, udfc, i+1);
 		values[i] = Literal_get_value(literals[i]);
 		if(values[i] == NULL){
 			fprintf(stderr, "func:concat: Failed to get "
@@ -161,7 +161,7 @@ static void string_join(Environment *env, UDFContext *udfc, UDFValue *out){
 		UDFThrowError(udfc);
 		return;
 	}
-	connector = UDF_get_nth_as_literal(udfc, partcount+1);
+	connector = UDF_get_nth_as_literal(env, udfc, partcount+1);
 	connector_value = Literal_get_value(connector);
 	if (connector_value == NULL){
 		fprintf(stderr, "func:string-join failed(connector value)\n");
@@ -170,7 +170,7 @@ static void string_join(Environment *env, UDFContext *udfc, UDFValue *out){
 	}
 	connector_length = strlen(connector_value);
 	for(size_t i = 0; i < partcount; i++){
-		literals[i] = UDF_get_nth_as_literal(udfc, i+1);
+		literals[i] = UDF_get_nth_as_literal(env, udfc, i+1);
 		values[i] = Literal_get_value(literals[i]);
 		if(values[i] == NULL){
 			fprintf(stderr, "func:concat: Failed to get "
@@ -215,7 +215,7 @@ static void substring(Environment *env, UDFContext *udfc, UDFValue *out){
 	const char *input;
 
 	out->voidValue = VoidConstant(env);
-	input_lit = UDF_get_nth_as_literal(udfc, 1);
+	input_lit = UDF_get_nth_as_literal(env, udfc, 1);
 	input = Literal_get_value(input_lit);
 	if (input == NULL){
 		fprintf(stderr, "func:substring: input\n");
@@ -260,7 +260,7 @@ static void string_length(Environment *env, UDFContext *udfc, UDFValue *out){
 	Literal *first_lit;
 	const char *first;
 	out->voidValue = VoidConstant(env);
-	first_lit = UDF_get_nth_as_literal(udfc, 1);
+	first_lit = UDF_get_nth_as_literal(env, udfc, 1);
 	first = Literal_get_value(first_lit);
 	if (first == NULL){
 		fprintf(stderr, "PlainLiteral_from_string_lang failed(value)\n");
@@ -279,7 +279,7 @@ static void upper_case(Environment *env, UDFContext *udfc, UDFValue *out){
 	Literal *first_lit;
 	const char *first;
 	out->voidValue = VoidConstant(env);
-	first_lit = UDF_get_nth_as_literal(udfc, 1);
+	first_lit = UDF_get_nth_as_literal(env, udfc, 1);
 	first = Literal_get_value(first_lit);
 	if (first == NULL){
 		fprintf(stderr, "PlainLiteral_from_string_lang failed(value)\n");
@@ -303,7 +303,7 @@ static void lower_case(Environment *env, UDFContext *udfc, UDFValue *out){
 	Literal *first_lit;
 	const char *first;
 	out->voidValue = VoidConstant(env);
-	first_lit = UDF_get_nth_as_literal(udfc, 1);
+	first_lit = UDF_get_nth_as_literal(env, udfc, 1);
 	first = Literal_get_value(first_lit);
 	if (first == NULL){
 		fprintf(stderr, "PlainLiteral_from_string_lang failed(value)\n");
@@ -327,7 +327,7 @@ static void encode_for_uri(Environment *env, UDFContext *udfc, UDFValue *out){
 	Literal *first_lit;
 	const char *first;
 	out->voidValue = VoidConstant(env);
-	first_lit = UDF_get_nth_as_literal(udfc, 1);
+	first_lit = UDF_get_nth_as_literal(env, udfc, 1);
 	first = Literal_get_value(first_lit);
 	if (first == NULL){
 		fprintf(stderr, "PlainLiteral_from_string_lang failed(value)\n");
@@ -351,7 +351,7 @@ static void iri_to_uri(Environment *env, UDFContext *udfc, UDFValue *out){
 	Literal *first_lit;
 	const char *first;
 	out->voidValue = VoidConstant(env);
-	first_lit = UDF_get_nth_as_literal(udfc, 1);
+	first_lit = UDF_get_nth_as_literal(env, udfc, 1);
 	first = Literal_get_value(first_lit);
 	if (first == NULL){
 		fprintf(stderr, "PlainLiteral_from_string_lang failed(value)\n");
@@ -375,7 +375,7 @@ static void escape_html_uri(Environment *env, UDFContext *udfc, UDFValue *out){
 	Literal *first_lit;
 	const char *first;
 	out->voidValue = VoidConstant(env);
-	first_lit = UDF_get_nth_as_literal(udfc, 1);
+	first_lit = UDF_get_nth_as_literal(env, udfc, 1);
 	first = Literal_get_value(first_lit);
 	if (first == NULL){
 		fprintf(stderr, "PlainLiteral_from_string_lang failed(value)\n");
@@ -399,9 +399,9 @@ static void substring_before(Environment *env, UDFContext *udfc, UDFValue *out){
 	Literal *first_lit, *second_lit;
 	const char *first, *second;
 	out->voidValue = VoidConstant(env);
-	first_lit = UDF_get_nth_as_literal(udfc, 1);
+	first_lit = UDF_get_nth_as_literal(env, udfc, 1);
 	first = Literal_get_value(first_lit);
-	second_lit = UDF_get_nth_as_literal(udfc, 2);
+	second_lit = UDF_get_nth_as_literal(env, udfc, 2);
 	second = Literal_get_value(second_lit);
 	if (first == NULL || second == NULL){
 		fprintf(stderr, "PlainLiteral_from_string_lang failed(value)\n");
@@ -426,9 +426,9 @@ static void substring_after(Environment *env, UDFContext *udfc, UDFValue *out){
 	Literal *first_lit, *second_lit;
 	const char *first, *second;
 	out->voidValue = VoidConstant(env);
-	first_lit = UDF_get_nth_as_literal(udfc, 1);
+	first_lit = UDF_get_nth_as_literal(env, udfc, 1);
 	first = Literal_get_value(first_lit);
-	second_lit = UDF_get_nth_as_literal(udfc, 2);
+	second_lit = UDF_get_nth_as_literal(env, udfc, 2);
 	second = Literal_get_value(second_lit);
 	if (first == NULL || second == NULL){
 		fprintf(stderr, "PlainLiteral_from_string_lang failed(value)\n");
@@ -455,11 +455,11 @@ static void replace(Environment *env, UDFContext *udfc, UDFValue *out){
 	const char *first, *query, *target, *flags;
 	size_t argcount = UDFArgumentCount(udfc);
 	out->voidValue = VoidConstant(env);
-	first_lit = UDF_get_nth_as_literal(udfc, 1);
+	first_lit = UDF_get_nth_as_literal(env, udfc, 1);
 	first = Literal_get_value(first_lit);
-	query_lit = UDF_get_nth_as_literal(udfc, 2);
+	query_lit = UDF_get_nth_as_literal(env, udfc, 2);
 	query = Literal_get_value(query_lit);
-	target_lit = UDF_get_nth_as_literal(udfc, 3);
+	target_lit = UDF_get_nth_as_literal(env, udfc, 3);
 	target = Literal_get_value(target_lit);
 	if (first == NULL || query == NULL || target == NULL){
 		fprintf(stderr, "PlainLiteral_from_string_lang failed(value)\n");
@@ -467,7 +467,7 @@ static void replace(Environment *env, UDFContext *udfc, UDFValue *out){
 		return;
 	}
 	if (argcount >= 4){
-		flags_lit = UDF_get_nth_as_literal(udfc, 4);
+		flags_lit = UDF_get_nth_as_literal(env, udfc, 4);
 		flags = Literal_get_value(target_lit);
 	} else {
 		flags = NULL;
@@ -493,9 +493,9 @@ static void contains(Environment *env, UDFContext *udfc, UDFValue *out){
 	Literal *first_lit, *second_lit;
 	const char *first, *second;
 	out->voidValue = VoidConstant(env);
-	first_lit = UDF_get_nth_as_literal(udfc, 1);
+	first_lit = UDF_get_nth_as_literal(env, udfc, 1);
 	first = Literal_get_value(first_lit);
-	second_lit = UDF_get_nth_as_literal(udfc, 2);
+	second_lit = UDF_get_nth_as_literal(env, udfc, 2);
 	second = Literal_get_value(second_lit);
 	if (first == NULL || second == NULL){
 		fprintf(stderr, "PlainLiteral_from_string_lang failed(value)\n");
@@ -517,9 +517,9 @@ static void starts_with(Environment *env, UDFContext *udfc, UDFValue *out){
 	Literal *first_lit, *second_lit;
 	const char *first, *query;
 	out->voidValue = VoidConstant(env);
-	first_lit = UDF_get_nth_as_literal(udfc, 1);
+	first_lit = UDF_get_nth_as_literal(env, udfc, 1);
 	first = Literal_get_value(first_lit);
-	second_lit = UDF_get_nth_as_literal(udfc, 2);
+	second_lit = UDF_get_nth_as_literal(env, udfc, 2);
 	query = Literal_get_value(second_lit);
 	if (first == NULL || query == NULL){
 		fprintf(stderr, "PlainLiteral_from_string_lang failed(value)\n");
@@ -541,9 +541,9 @@ static void ends_with(Environment *env, UDFContext *udfc, UDFValue *out){
 	Literal *first_lit, *second_lit;
 	const char *first, *query;
 	out->voidValue = VoidConstant(env);
-	first_lit = UDF_get_nth_as_literal(udfc, 1);
+	first_lit = UDF_get_nth_as_literal(env, udfc, 1);
 	first = Literal_get_value(first_lit);
-	second_lit = UDF_get_nth_as_literal(udfc, 2);
+	second_lit = UDF_get_nth_as_literal(env, udfc, 2);
 	query = Literal_get_value(second_lit);
 	if (first == NULL || query == NULL){
 		fprintf(stderr, "PlainLiteral_from_string_lang failed(value)\n");
@@ -565,9 +565,9 @@ static void matches(Environment *env, UDFContext *udfc, UDFValue *out){
 	Literal *first_lit, *second_lit;
 	const char *first, *second;
 	out->voidValue = VoidConstant(env);
-	first_lit = UDF_get_nth_as_literal(udfc, 1);
+	first_lit = UDF_get_nth_as_literal(env, udfc, 1);
 	first = Literal_get_value(first_lit);
-	second_lit = UDF_get_nth_as_literal(udfc, 2);
+	second_lit = UDF_get_nth_as_literal(env, udfc, 2);
 	second = Literal_get_value(second_lit);
 	if (first == NULL || second == NULL){
 		fprintf(stderr, "PlainLiteral_from_string_lang failed(value)\n");
@@ -588,7 +588,7 @@ static void myprint(Environment *env, UDFContext *udfc, UDFValue *out){
 	bool ret = true;
 	out->lexemeValue = CreateBoolean(env, ret);
 	for(size_t i= 0; i<argcount; i++){
-		tmplit = UDF_get_nth_as_literal(udfc, i+1);
+		tmplit = UDF_get_nth_as_literal(env, udfc, i+1);
 		tmpstr = Literal_get_value(tmplit);
 		//STDOUT is defined in clips.h and is the symbol stdout
 		if(tmpstr != NULL){

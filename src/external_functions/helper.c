@@ -70,7 +70,7 @@ Duration UDF_get_nth_as_Duration(Environment *env, UDFContext *udfc, unsigned n)
 	Duration ret;
 	Literal* lit;
 	const char* val;
-	lit = UDF_get_nth_as_literal(udfc, n);
+	lit = UDF_get_nth_as_literal(env, udfc, n);
 	val = Literal_get_value(lit);
 	if(val == NULL){
 		return DURATION_NAN;
@@ -85,7 +85,7 @@ DateTime UDF_get_nth_as_DateTime(Environment *env, UDFContext *udfc, unsigned n)
 	DateTime ret;
 	Literal* lit;
 	const char* val;
-	lit = UDF_get_nth_as_literal(udfc, n);
+	lit = UDF_get_nth_as_literal(env, udfc, n);
 	val = Literal_get_value(lit);
 	if(val == NULL){
 		return DATETIME_NOTVALID;
@@ -99,7 +99,7 @@ Time UDF_get_nth_as_Time(Environment *env, UDFContext *udfc, unsigned n){
 	Time ret;
 	Literal* lit;
 	const char* val;
-	lit = UDF_get_nth_as_literal(udfc, n);
+	lit = UDF_get_nth_as_literal(env, udfc, n);
 	val = Literal_get_value(lit);
 	if(val == NULL){
 		return TIME_NOTVALID;
@@ -113,7 +113,7 @@ Date UDF_get_nth_as_Date(Environment *env, UDFContext *udfc, unsigned n){
 	Date ret;
 	Literal* lit;
 	const char* val;
-	lit = UDF_get_nth_as_literal(udfc, n);
+	lit = UDF_get_nth_as_literal(env, udfc, n);
 	val = Literal_get_value(lit);
 	if(val == NULL){
 		return DATE_NOTVALID;

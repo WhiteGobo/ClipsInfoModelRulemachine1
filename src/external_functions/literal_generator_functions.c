@@ -120,7 +120,7 @@ static void generate_literal_from_string(Environment *env, UDFContext *udfc, UDF
 	Literal* ret;
 	CLIPSValue tmpcv;
 	const char* datatype = (const char*) udfc->context;
-	Literal* input = UDF_get_nth_as_literal(udfc, 1);
+	Literal* input = UDF_get_nth_as_literal(env, udfc, 1);
 	const char* x = Literal_get_value(input);
 	if(x == NULL){
 		fprintf(stderr, "ERROR generate_literal_from_string\n");

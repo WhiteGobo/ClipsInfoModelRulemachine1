@@ -1,6 +1,6 @@
 #include "ClipsInfoModelRulemachine1_literals.h"
 
-Literal* UDF_get_nth_as_literal(UDFContext *udfc, unsigned n){
+Literal* UDF_get_nth_as_literal(Environment* env, UDFContext *udfc, unsigned n){
 	UDFValue tmpudf;
 	CLIPSValue tmpcv;
 	if(!UDFNthArgument(udfc, n, ANY_TYPE_BITS, &tmpudf)){
@@ -9,6 +9,6 @@ Literal* UDF_get_nth_as_literal(UDFContext *udfc, unsigned n){
 	}
 	tmpcv.header = tmpudf.header;
 	//TODO use environment
-	return Literal_from_CLIPSValue(NULL, tmpcv);
+	return Literal_from_CLIPSValue(env, tmpcv);
 }
 

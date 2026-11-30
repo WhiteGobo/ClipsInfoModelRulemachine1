@@ -7,6 +7,7 @@
 
 
 Literal* Literal_from_CLIPSValue(Environment* env, CLIPSValue cv){
+	if(env == NULL) return NULL;
 	Number number;
 	switch(cv.header->type){
 		case STRING_TYPE:

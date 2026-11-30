@@ -34,14 +34,14 @@ static void rif_load(Environment *env, UDFContext *udfc, UDFValue *out){
 	Literal *data_lit, *format_lit, *entailment_lit;
 	const char *data_value, *format_value, *entailment_value;
 
-	data_lit = UDF_get_nth_as_literal(udfc, 1);
+	data_lit = UDF_get_nth_as_literal(env, udfc, 1);
 	data_value = Literal_get_value(data_lit);
 	if(data_value == NULL){
 		fprintf(stderr, "ERROR rif-load failed(data value)\n");
 		UDFThrowError(udfc);
 		return;
 	}
-	format_lit = UDF_get_nth_as_literal(udfc, 2);
+	format_lit = UDF_get_nth_as_literal(env, udfc, 2);
 	format_value = Literal_get_value(format_lit);
 	if(format_value == NULL){
 		fprintf(stderr, "ERROR rif-load failed(format value)\n");
@@ -49,7 +49,7 @@ static void rif_load(Environment *env, UDFContext *udfc, UDFValue *out){
 		return;
 	}
 	if(3 <= UDFArgumentCount(udfc)){
-		entailment_lit = UDF_get_nth_as_literal(udfc, 3);
+		entailment_lit = UDF_get_nth_as_literal(env, udfc, 3);
 		entailment_value = Literal_get_value(entailment_lit);
 		if(entailment_value == NULL){
 			fprintf(stderr, "ERROR rif-load failed"
@@ -78,7 +78,7 @@ static void rif_export(Environment *env, UDFContext *udfc, UDFValue *out){
 	CLIPSValue ret;
 	const char *format_value = "ttl";
 	if(1 <= UDFArgumentCount(udfc)){
-		format = UDF_get_nth_as_literal(udfc, 1);
+		format = UDF_get_nth_as_literal(env, udfc, 1);
 		format_value = Literal_get_value(format);
 	}
 	tmpout = Environment_export_rif_data(env, format_value);
@@ -102,7 +102,7 @@ static void rdf_export(Environment *env, UDFContext *udfc, UDFValue *out){
 	CLIPSValue ret;
 	const char *format_value = "ttl";
 	if(1 <= UDFArgumentCount(udfc)){
-		format = UDF_get_nth_as_literal(udfc, 1);
+		format = UDF_get_nth_as_literal(env, udfc, 1);
 		format_value = Literal_get_value(format);
 	}
 	tmpout = Environment_export_rdf_data(env, format_value);
@@ -140,7 +140,7 @@ static void rif_import(Environment *env, UDFContext *udfc, UDFValue *out){
 	Literal *location, *entailment;
 	const char *location_value, *entailment_value;
 
-	location = UDF_get_nth_as_literal(udfc, 1);
+	location = UDF_get_nth_as_literal(env, udfc, 1);
 	location_value = Literal_get_value(location);
 	if(location_value == NULL){
 		fprintf(stderr, "ERROR import failed(location value)\n");
@@ -148,7 +148,7 @@ static void rif_import(Environment *env, UDFContext *udfc, UDFValue *out){
 		return;
 	}
 	if(2 <= UDFArgumentCount(udfc)){
-		entailment = UDF_get_nth_as_literal(udfc, 2);
+		entailment = UDF_get_nth_as_literal(env, udfc, 2);
 		entailment_value = Literal_get_value(entailment);
 		if(entailment_value == NULL){
 			fprintf(stderr, "ERROR import failed(entailment value)\n");
