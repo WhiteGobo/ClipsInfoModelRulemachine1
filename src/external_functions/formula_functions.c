@@ -40,15 +40,19 @@ static void assert_atom(Environment *env, UDFContext *udfc, UDFValue *out){
 	UDFValue tmpudf;
 	Multifield* args_mf;
 	MultifieldBuilder *mb;
-	if(!UDFFirstArgument(udfc, SINGLEFIELD_BITS, &tmpudf)){
-		out->voidValue = VoidConstant(env);
+
+	out->voidValue = VoidConstant(env);
+	if(!UDFFirstArgument(udfc, ANY_TYPE_BITS, &tmpudf)){
+		return;
+	} else if(tmpudf.header->type == VOID_TYPE){
 		return;
 	}
 	op_cv.value = tmpudf.value;
 	mb = CreateMultifieldBuilder(env, argcount - 1);
 	for(unsigned int i = 1; i< argcount; i++){
-		if(!UDFNextArgument(udfc, SINGLEFIELD_BITS | MULTIFIELD_BIT, &tmpudf)){
-			out->voidValue = VoidConstant(env);
+		if(!UDFNextArgument(udfc, ANY_TYPE_BITS, &tmpudf)){
+			return;
+		} else if(tmpudf.header->type == VOID_TYPE){
 			return;
 		}
 		MBAppendUDFValue(mb, &tmpudf);
@@ -63,7 +67,6 @@ static void assert_atom(Environment *env, UDFContext *udfc, UDFValue *out){
 		out->factValue = ret;
 	} else {
 		fprintf(stderr, "ERROR AssertAtom\n");
-		out->voidValue = VoidConstant(env);
 	}
 }
 
@@ -72,18 +75,22 @@ static void assert_frame(Environment *env, UDFContext *udfc, UDFValue *out){
 	Fact* ret;
 	CLIPSValue obj_cv, slotkey_cv, slotvalue_cv;
 	UDFValue tmpudf;
-	if(!UDFFirstArgument(udfc, SINGLEFIELD_BITS | MULTIFIELD_BIT, &tmpudf)){
-		out->voidValue = VoidConstant(env);
+	out->voidValue = VoidConstant(env);
+	if(!UDFFirstArgument(udfc, ANY_TYPE_BITS, &tmpudf)){
+		return;
+	} else if(tmpudf.header->type == VOID_TYPE){
 		return;
 	}
 	obj_cv.value = tmpudf.value;
-	if(!UDFNextArgument(udfc, SINGLEFIELD_BITS | MULTIFIELD_BIT, &tmpudf)){
-		out->voidValue = VoidConstant(env);
+	if(!UDFNextArgument(udfc, ANY_TYPE_BITS, &tmpudf)){
+		return;
+	} else if(tmpudf.header->type == VOID_TYPE){
 		return;
 	}
 	slotkey_cv.value = tmpudf.value;
-	if(!UDFNextArgument(udfc, SINGLEFIELD_BITS | MULTIFIELD_BIT, &tmpudf)){
-		out->voidValue = VoidConstant(env);
+	if(!UDFNextArgument(udfc, ANY_TYPE_BITS, &tmpudf)){
+		return;
+	} else if(tmpudf.header->type == VOID_TYPE){
 		return;
 	}
 	slotvalue_cv.value = tmpudf.value;
@@ -92,7 +99,6 @@ static void assert_frame(Environment *env, UDFContext *udfc, UDFValue *out){
 		out->factValue = ret;
 	} else {
 		fprintf(stderr, "ERROR AssertFrame\n");
-		out->voidValue = VoidConstant(env);
 	}
 }
 
@@ -101,11 +107,16 @@ static void assert_equal(Environment *env, UDFContext *udfc, UDFValue *out){
 	Fact* ret;
 	CLIPSValue left_cv, right_cv;
 	UDFValue tmpudf;
-	if(!UDFFirstArgument(udfc, SINGLEFIELD_BITS | MULTIFIELD_BIT, &tmpudf)){
+	out->voidValue = VoidConstant(env);
+	if(!UDFFirstArgument(udfc, ANY_TYPE_BITS, &tmpudf)){
+		return;
+	} else if(tmpudf.header->type == VOID_TYPE){
 		return;
 	}
 	left_cv.value = tmpudf.value;
-	if(!UDFNextArgument(udfc, SINGLEFIELD_BITS | MULTIFIELD_BIT, &tmpudf)){
+	if(!UDFNextArgument(udfc, ANY_TYPE_BITS, &tmpudf)){
+		return;
+	} else if(tmpudf.header->type == VOID_TYPE){
 		return;
 	}
 	right_cv.value = tmpudf.value;
@@ -114,7 +125,6 @@ static void assert_equal(Environment *env, UDFContext *udfc, UDFValue *out){
 		out->factValue = ret;
 	} else {
 		fprintf(stderr, "ERROR AssertEqual\n");
-		out->voidValue = VoidConstant(env);
 	}
 }
 
@@ -123,11 +133,16 @@ static void assert_member(Environment *env, UDFContext *udfc, UDFValue *out){
 	Fact* ret;
 	CLIPSValue instance_cv, class_cv;
 	UDFValue tmpudf;
-	if(!UDFFirstArgument(udfc, SINGLEFIELD_BITS | MULTIFIELD_BIT, &tmpudf)){
+	out->voidValue = VoidConstant(env);
+	if(!UDFFirstArgument(udfc, ANY_TYPE_BITS, &tmpudf)){
+		return;
+	} else if(tmpudf.header->type == VOID_TYPE){
 		return;
 	}
 	instance_cv.value = tmpudf.value;
-	if(!UDFNextArgument(udfc, SINGLEFIELD_BITS | MULTIFIELD_BIT, &tmpudf)){
+	if(!UDFNextArgument(udfc, ANY_TYPE_BITS, &tmpudf)){
+		return;
+	} else if(tmpudf.header->type == VOID_TYPE){
 		return;
 	}
 	class_cv.value = tmpudf.value;
@@ -136,7 +151,6 @@ static void assert_member(Environment *env, UDFContext *udfc, UDFValue *out){
 		out->factValue = ret;
 	} else {
 		fprintf(stderr, "ERROR AssertMember\n");
-		out->voidValue = VoidConstant(env);
 	}
 }
 
@@ -145,11 +159,16 @@ static void assert_subclass(Environment *env, UDFContext *udfc, UDFValue *out){
 	Fact* ret;
 	CLIPSValue sub_cv, super_cv;
 	UDFValue tmpudf;
+	out->voidValue = VoidConstant(env);
 	if(!UDFFirstArgument(udfc, ANY_TYPE_BITS, &tmpudf)){
+		return;
+	} else if(tmpudf.header->type == VOID_TYPE){
 		return;
 	}
 	sub_cv.value = tmpudf.value;
 	if(!UDFNextArgument(udfc, ANY_TYPE_BITS, &tmpudf)){
+		return;
+	} else if(tmpudf.header->type == VOID_TYPE){
 		return;
 	}
 	super_cv.value = tmpudf.value;
@@ -158,6 +177,5 @@ static void assert_subclass(Environment *env, UDFContext *udfc, UDFValue *out){
 		out->factValue = ret;
 	} else {
 		fprintf(stderr, "ERROR AssertSubclass\n");
-		out->voidValue = VoidConstant(env);
 	}
 }
