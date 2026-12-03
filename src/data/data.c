@@ -74,7 +74,7 @@ Fact* Fact_new_asserted_equal(Environment *env, CLIPSValue left, CLIPSValue righ
 
 Multifield* Environment_get_members(Environment* env){
 	Multifield* ret;
-	size_t capacity;
+	size_t capacity = 50; //TODO calculate?
 	MultifieldBuilder *mb;
 	mb = CreateMultifieldBuilder(env, capacity);
 
@@ -93,7 +93,7 @@ Multifield* Environment_get_members(Environment* env){
 
 Multifield* Environment_get_frames(Environment* env){
 	Multifield* ret;
-	size_t capacity;
+	size_t capacity = 50; //TODO calculate?
 	MultifieldBuilder *mb;
 	mb = CreateMultifieldBuilder(env, capacity);
 

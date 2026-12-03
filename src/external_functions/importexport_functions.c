@@ -14,6 +14,7 @@ static void rif_import_errorprint(Environment* env, int err, const char* locatio
 static void rif_load(Environment *env, UDFContext *udfc, UDFValue *out);
 static void rif_export(Environment *env, UDFContext *udfc, UDFValue *out);
 static void rdf_export(Environment *env, UDFContext *udfc, UDFValue *out);
+static void register_prefix(Environment *env, UDFContext *udfc, UDFValue *out);
 
 const UDFDescription builtinFunctionList_ImportExport[] = {
 	{"<"_CIMR1_import_">", "*", 1, 2, "*",
@@ -26,6 +27,8 @@ const UDFDescription builtinFunctionList_ImportExport[] = {
 		rif_export, "rif_export"},
 	{"<"_CIMR1_export_rdf_">", "*", 0, 1, "*",
 		rdf_export, "rdf_export"},
+	{"<"_CIMR1_register_prefix_">", "*", 2, 2, "*",
+		register_prefix, "register_prefix"},
 	{NULL, NULL, 0,0, NULL, NULL, NULL},
 };
 
@@ -188,4 +191,19 @@ static void rif_import_errorprint(Environment* env, int err, const char* locatio
 	}
 	WriteString(env, STDERR, "\n");
 	free(tmp);
+}
+
+static void register_prefix(Environment *env, UDFContext *udfc, UDFValue *out){
+	int err;
+	Literal *label_lit, *iri_lit;
+	const char *label, *iri;
+	label_lit = UDF_get_nth_as_literal(env, udfc, 1);
+	label = Literal_get_value(label_lit);
+	iri_lit = UDF_get_nth_as_literal(env, udfc, 2);
+	iri = Literal_get_value(iri_lit);
+	if(label == NULL || iri == NULL){
+		fprintf(stderr, "ERROR register-prefix\n");
+		return;
+	}
+	err = Environment_register_prefix(env, label, iri);
 }

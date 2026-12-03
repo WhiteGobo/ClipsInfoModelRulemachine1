@@ -16,3 +16,4 @@
 #define _CIMR1_export_rif_ _CIMR1_ "export-rif"
 #define _CIMR1_export_rdf_ _CIMR1_ "export-rdf"
 #define _CIMR1_set_graph_in_errorstate_ _CIMR1_ "set-graph-in-errorstate"
+#define _CIMR1_register_prefix_ _CIMR1_ "register-prefix"

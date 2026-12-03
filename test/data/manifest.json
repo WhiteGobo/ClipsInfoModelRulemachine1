@@ -327,5 +327,11 @@
 		"purpose": "test CIMR1:load with Atom",
 		"premise": "data93-premise.clp",
 		"query": "data-ok-conclusion.rifps"
+	}, {
+		"name": "data94",
+		"@type": "PositiveEntailment",
+		"purpose": "test register_prefixes(TODO change to not use clips function)",
+		"premise": "data94-premise.clp",
+		"query": "data-ok-conclusion.rifps"
 	}]
 }

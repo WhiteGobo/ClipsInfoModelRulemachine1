@@ -23,10 +23,10 @@ static void fprintf_ListLiteral(FILE* f, ListLiteral* list);
 static ListLiteral* ListLiteral_insert(ListLiteral*, const Literal*);
 static void free_ListLiteral(ListLiteral*);
 static int send_literal_triple(ExportRDFData *cntxt, Literal* lit_obj, Literal* lit_skey, Literal* lit_sval);
-static ExportRDFData send_frames(ExportRDFData);
-static ExportRDFData send_single_frame(ExportRDFData cntxt, CLIPSValue cv);
-static ExportRDFData send_members(ExportRDFData);
-static ExportRDFData send_single_member(ExportRDFData cntxt, CLIPSValue cv);
+static void send_frames(ExportRDFData*);
+static void send_single_frame(ExportRDFData *cntxt, CLIPSValue cv);
+static void send_members(ExportRDFData*);
+static void send_single_member(ExportRDFData *cntxt, CLIPSValue cv);
 
 static Literal* get_literal_from_object_and_process(ExportRDFData*, CLIPSValue cv);
 static Literal* process_list_and_return_base(ExportRDFData*, CLIPSValue cv);
@@ -47,11 +47,11 @@ char* Environment_export_rdf_data(Environment *env, const char* format){
 		return NULL;
 	}
 
-	cntxt = send_frames(cntxt);
+	send_frames(&cntxt);
 	if (cntxt.err != 0){
 		return NULL;
 	}
-	cntxt = send_members(cntxt);
+	send_members(&cntxt);
 	if (cntxt.err != 0){
 		return NULL;
 	}
@@ -184,29 +184,28 @@ static int send_literal_triple(ExportRDFData *cntxt, Literal* lit_obj, Literal* 
 }
 
 
-static ExportRDFData send_members(ExportRDFData cntxt){
-	Multifield* members = Environment_get_members(cntxt.env);
+static void send_members(ExportRDFData *cntxt){
+	Multifield* members = Environment_get_members(cntxt->env);
 	if (members == NULL){
-		return cntxt;
+		return;
 	}
-	RetainMultifield(cntxt.env, members);
+	RetainMultifield(cntxt->env, members);
 	for (size_t i = 0; i<members->length; i++){
-		cntxt = send_single_member(cntxt, members->contents[i]);
+		send_single_member(cntxt, members->contents[i]);
 	}
-	ReleaseMultifield(cntxt.env, members);
-	return cntxt;
+	ReleaseMultifield(cntxt->env, members);
 }
 
 
-static ExportRDFData send_single_member(ExportRDFData cntxt, CLIPSValue cv){
+static void send_single_member(ExportRDFData *cntxt, CLIPSValue cv){
 	int err;
 	Literal *lit1, *lit2, *lit3;
-	const CLIPSValue instance = CLIPSValue_Member_get_instance(cntxt.env, cv);
-	const CLIPSValue class = CLIPSValue_Member_get_class(cntxt.env, cv);
-	lit1 = Literal_from_CLIPSValue(cntxt.env, instance);
+	const CLIPSValue instance = CLIPSValue_Member_get_instance(cntxt->env, cv);
+	const CLIPSValue class = CLIPSValue_Member_get_class(cntxt->env, cv);
+	lit1 = Literal_from_CLIPSValue(cntxt->env, instance);
 	if (lit1 == NULL){
 		fprintf(stderr, "WARNING send_\n");
-		return cntxt;
+		return;
 	}
 	lit2 = Literal_new_iri(
 		"http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
@@ -214,71 +213,68 @@ static ExportRDFData send_single_member(ExportRDFData cntxt, CLIPSValue cv){
 	if (lit2 == NULL){
 		free_Literal(lit1);
 		fprintf(stderr, "WARNING send_\n");
-		return cntxt;
+		return;
 	}
-	lit3 = get_literal_from_object_and_process(&cntxt, class);
+	lit3 = get_literal_from_object_and_process(cntxt, class);
 	if (lit3 == NULL){
 		fprintf(stderr, "WARNING send_\n");
 		free_Literal(lit1);
 		free_Literal(lit2);
-		return cntxt;
+		return;
 	}
-	err = send_literal_triple(&cntxt, lit1, lit2, lit3);
+	err = send_literal_triple(cntxt, lit1, lit2, lit3);
 	free_Literal(lit1);
 	free_Literal(lit2);
 	free_Literal(lit3);
 	if (err != 0){
 		fprintf(stderr, "ERROR send_literal_triple\n");
 	}
-	return cntxt;
 }
 
 
-static ExportRDFData send_frames(ExportRDFData cntxt){
-	Multifield* frames = Environment_get_frames(cntxt.env);
+static void send_frames(ExportRDFData *cntxt){
+	Multifield* frames = Environment_get_frames(cntxt->env);
 	if (frames == NULL){
-		return cntxt;
+		return;
 	}
-	RetainMultifield(cntxt.env, frames);
+	RetainMultifield(cntxt->env, frames);
 	for (size_t i = 0; i<frames->length; i++){
-		cntxt = send_single_frame(cntxt, frames->contents[i]);
+		send_single_frame(cntxt, frames->contents[i]);
 	}
-	ReleaseMultifield(cntxt.env, frames);
-	return cntxt;
+	ReleaseMultifield(cntxt->env, frames);
 }
 
 
-static ExportRDFData send_single_frame(ExportRDFData cntxt, CLIPSValue cv){
+static void send_single_frame(ExportRDFData *cntxt, CLIPSValue cv){
 	int err;
 	Literal *lit_obj, *lit_skey, *lit_sval;
-	const CLIPSValue obj = CLIPSValue_Frame_get_object(cntxt.env, cv);
-	const RetFactFrameGetSlot slot = CLIPSValue_Frame_get_slot(cntxt.env, cv);
-	lit_obj = Literal_from_CLIPSValue(cntxt.env, obj);
+	const CLIPSValue obj = CLIPSValue_Frame_get_object(cntxt->env, cv);
+	const RetFactFrameGetSlot slot = CLIPSValue_Frame_get_slot(cntxt->env, cv);
+	lit_obj = Literal_from_CLIPSValue(cntxt->env, obj);
 	if (lit_obj == NULL){
 		fprintf(stderr, "WARNING send_frames(object)\n");
-		return cntxt;
+		return;
 	}
-	lit_skey = Literal_from_CLIPSValue(cntxt.env, slot.key);
+	lit_skey = Literal_from_CLIPSValue(cntxt->env, slot.key);
 	if (lit_skey == NULL){
 		free_Literal(lit_obj);
 		fprintf(stderr, "WARNING send_frames(slotkey)\n");
-		return cntxt;
+		return;
 	}
-	lit_sval = get_literal_from_object_and_process(&cntxt, slot.value);
+	lit_sval = get_literal_from_object_and_process(cntxt, slot.value);
 	if (lit_sval == NULL){
 		fprintf(stderr, "WARNING send_frames(slotvalue)\n");
 		free_Literal(lit_obj);
 		free_Literal(lit_skey);
-		return cntxt;
+		return;
 	}
-	err = send_literal_triple(&cntxt, lit_obj, lit_skey, lit_sval);
+	err = send_literal_triple(cntxt, lit_obj, lit_skey, lit_sval);
 	free_Literal(lit_obj);
 	free_Literal(lit_skey);
 	free_Literal(lit_sval);
 	if (err != 0){
 		fprintf(stderr, "ERROR send_literal_triple\n");
 	}
-	return cntxt;
 }
 
 

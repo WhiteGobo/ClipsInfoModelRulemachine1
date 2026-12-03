@@ -6,12 +6,15 @@
 #include <DataloaderRDF.h>
 #include <RIFImporterDebug.h>
 
+#include <CIriHelper.h>
+
 #ifndef INFO_MODEL_RULEMACHINE1_DATA_IMPORTER_INDEX
 #define INFO_MODEL_RULEMACHINE1_DATA_IMPORTER_INDEX USER_ENVIRONMENT_DATA + 17
 #endif
 
 typedef struct s_MyData {
 	CallbackConfig* cfg;
+	PrefixMap* prefixmap;
 } MyData;
 
 extern int load_RIFIData_into_Environment(RIFIData* data, Environment *env);
@@ -31,16 +34,21 @@ int Environment_register_ClipsInfoModelRulemachine1_data_importer(Environment* e
 	MyData* data = (MyData*) GetEnvironmentData(env,
 				INFO_MODEL_RULEMACHINE1_DATA_IMPORTER_INDEX);
 	data->cfg = CallbackConfig_new();
-	if(data->cfg == NULL){
+	data->prefixmap = PrefixMap_new();
+	if(data->cfg == NULL || data->prefixmap == NULL){
+		free_PrefixMap(data->prefixmap);
+		free_CallbackConfig(data->cfg);
 		return 1;
 	}
 	return 0;
 }
 
 static void release_data(Environment* env){
+	if(env == NULL) return;
 	MyData* data = (MyData*) GetEnvironmentData(env,
 				INFO_MODEL_RULEMACHINE1_DATA_IMPORTER_INDEX);
 	free_CallbackConfig(data->cfg);
+	free_PrefixMap(data->prefixmap);
 	data->cfg = NULL;
 }
 
@@ -214,4 +222,20 @@ char* Environment_get_debug_information_for_import(Environment* env){
 Path2IriArray* Environment_get_local_import_location(Environment* env){
 	CallbackConfig* cfg = Environment_get_importer_CallbackConfig(env);
 	return CallbackConfig_get_all_path2iri(cfg);
+}
+
+
+int Environment_register_prefix(Environment* env, const char* label, const char* iri){
+	MyData* data = (MyData*) GetEnvironmentData(env,
+				INFO_MODEL_RULEMACHINE1_DATA_IMPORTER_INDEX);
+	return PrefixMap_set_prefix_a(data->prefixmap, label, iri);
+}
+
+bool Environment_iterate_over_prefixes(Environment* env, bool (*iter_function)(const char*, const char*, void*), void* user)
+{
+	bool ret;
+	MyData* data = (MyData*) GetEnvironmentData(env,
+				INFO_MODEL_RULEMACHINE1_DATA_IMPORTER_INDEX);
+	ret = PrefixMap_iterate(data->prefixmap, iter_function, user);
+	return ret;
 }

@@ -26,4 +26,5 @@ target_link_libraries(ClipsInfoModelRulemachine1_data_importer PRIVATE
 	cwalk
 	DataloaderRDF
 	Mime2Rdf4C
+	CIriHelper
 )
