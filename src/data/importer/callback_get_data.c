@@ -91,7 +91,7 @@ static const char* find_last_segment(const char* iri){
 	for(const char* x=iri; x[0] != '\0'; x++){
 		switch(*x){
 			case '/':
-				ret = x;
+				ret = x+1;
 				break;
 			case '?': //reached query
 			case '#':

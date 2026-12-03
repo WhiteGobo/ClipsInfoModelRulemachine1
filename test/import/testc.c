@@ -5,7 +5,7 @@
 #include <ClipsInfoModelRulemachine1.h>
 #include <ClipsInfoModelRulemachine1_data_importer.h>
 const char* baseiri = "http://example.com/custom/base/";
-const char* loadiri = "http://example.com/custom/base/datac.clp";
+const char* loadiri = "http://example.com/custom/base/sub/datac.clp";
 const char* basepath = NULL;
 const char* expected_data = "(defrule rule1 =>)\n";
 const char* expected_format = "clp";
