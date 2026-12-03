@@ -1,6 +1,6 @@
 (defrule importtest
 	=>
-	(<http://white.gobo/ClipsInfoModelRulemachine1#register_prefix>
+	(<http://white.gobo/ClipsInfoModelRulemachine1#register-prefix>
 		"ex" "http://example.com/")
 	(bind ?data
 		"ex:op(1 2 3)"

@@ -137,6 +137,7 @@ int Environment_import_from_iri(Environment* env, const char* iri, const char* e
 	return err;
 }
 
+static bool iter_set_prefix(const char* label, const char* iri, void* user);
 int Environment_import_from_data(Environment* env, const char* data, const char* format, const char* entailment)
 {
 	int64_t err;
@@ -150,6 +151,8 @@ int Environment_import_from_data(Environment* env, const char* data, const char*
 		fprintf(stderr, "ERROR Environment_import_from_data(format)\n");
 		return 1;
 	}
+
+	Environment_iterate_over_prefixes(env, iter_set_prefix, parser);
 
 	RIFIGraph* graph = RIFIGraph_new();
 	if (graph == NULL){
@@ -169,6 +172,11 @@ int Environment_import_from_data(Environment* env, const char* data, const char*
 		fprintf(stderr, "ERROR Environment_import_from_data\n");
 	}
 	return err;
+}
+static bool iter_set_prefix(const char* label, const char* iri, void* user){
+	int err;
+	err = Mime2Rdf4C_set_prefix((Mime2Rdf4C_ParserConfig*) user, label, iri);
+	return true;
 }
 
 
