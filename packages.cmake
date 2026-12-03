@@ -73,3 +73,10 @@ FetchContent_Declare(
 	FIND_PACKAGE_ARGS
 )
 FetchContent_MakeAvailable(AdvancedCDatatypes)
+
+FetchContent_Declare(
+	CIriHelper
+	GIT_REPOSITORY https://github.com/WhiteGobo/CIriHelper.git
+	FIND_PACKAGE_ARGS
+)
+FetchContent_MakeAvailable(CIriHelper)
