@@ -333,5 +333,11 @@
 		"purpose": "test register_prefixes(TODO change to not use clips function)",
 		"premise": "data94-premise.clp",
 		"query": "data-ok-conclusion.rifps"
+	}, {
+		"name": "data95",
+		"@type": "PositiveEntailment",
+		"purpose": "test automatic registration of prefixes",
+		"premise": "data95-premise.clp",
+		"query": "data-ok-conclusion.rifps"
 	}]
 }

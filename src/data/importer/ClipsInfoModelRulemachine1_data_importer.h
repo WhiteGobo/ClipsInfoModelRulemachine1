@@ -27,6 +27,8 @@ int Environment_import_from_data(Environment* env, const char* data, const char*
 int Environment_import_from_iri(Environment* env, const char* iri, const char* entailment);
 char* Environment_generate_import_iri_from_path(Environment*, const char* path);
 DataDescription Environment_get_import_data_from_iri(Environment*, const char* iri);
+
+char* Environment_expand_prefix(Environment* env, const char* prefix, const char* suffix);
 int Environment_register_prefix(Environment* env, const char* label, const char* iri);
 bool Environment_iterate_over_prefixes(Environment* env, bool (*iter_function)(const char*, const char*, void*), void* user);
 

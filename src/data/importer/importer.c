@@ -21,6 +21,7 @@ extern int load_RIFIData_into_Environment(RIFIData* data, Environment *env);
 
 static CallbackConfig* Environment_get_importer_CallbackConfig(Environment* env);
 static void release_data(Environment*);
+static void take_prefixes(Environment*, Mime2Rdf4C_ParserConfig*);
 
 int Environment_register_ClipsInfoModelRulemachine1_data_importer(Environment* env)
 {
@@ -137,7 +138,7 @@ int Environment_import_from_iri(Environment* env, const char* iri, const char* e
 	return err;
 }
 
-static bool iter_set_prefix(const char* label, const char* iri, void* user);
+static void set_prefixes(Environment* env, Mime2Rdf4C_ParserConfig* parser);
 int Environment_import_from_data(Environment* env, const char* data, const char* format, const char* entailment)
 {
 	int64_t err;
@@ -152,7 +153,7 @@ int Environment_import_from_data(Environment* env, const char* data, const char*
 		return 1;
 	}
 
-	Environment_iterate_over_prefixes(env, iter_set_prefix, parser);
+	set_prefixes(env, parser);
 
 	RIFIGraph* graph = RIFIGraph_new();
 	if (graph == NULL){
@@ -161,6 +162,7 @@ int Environment_import_from_data(Environment* env, const char* data, const char*
 		return 1;
 	}
 	err = Mime2Rdf4C_parse(data, (TripleHandler*) RIFIGraph_add, graph, parser);
+	take_prefixes(env, parser);
 	free_Mime2Rdf4CParserConfig(parser);
 	RIFIData* rifidata = RIFIGraph_to_RIFIData(graph, entailment);
 	if (rifidata == NULL){
@@ -173,9 +175,33 @@ int Environment_import_from_data(Environment* env, const char* data, const char*
 	}
 	return err;
 }
+
+
+static bool iter_set_prefix(const char* label, const char* iri, void* user);
+static void set_prefixes(Environment* env, Mime2Rdf4C_ParserConfig* parser){
+	Environment_iterate_over_prefixes(env, iter_set_prefix, parser);
+}
 static bool iter_set_prefix(const char* label, const char* iri, void* user){
 	int err;
 	err = Mime2Rdf4C_set_prefix((Mime2Rdf4C_ParserConfig*) user, label, iri);
+	return true;
+}
+
+
+static bool iter_take_unknown_prefix(const char* label, const char* iri, void* user);
+static void take_prefixes(Environment* env, Mime2Rdf4C_ParserConfig* parser){
+	Mime2Rdf4C_iterate_over_prefixes(parser, iter_take_unknown_prefix, env);
+}
+
+static bool iter_take_unknown_prefix(const char* label, const char* iri, void* user)
+{
+	char* tmp = NULL;
+	Environment *env = (Environment*) user;
+	tmp = Environment_expand_prefix(env, label, "");
+	if(tmp == NULL){
+		Environment_register_prefix(env, label, iri);
+	}
+	free(tmp);
 	return true;
 }
 
@@ -246,4 +272,11 @@ bool Environment_iterate_over_prefixes(Environment* env, bool (*iter_function)(c
 				INFO_MODEL_RULEMACHINE1_DATA_IMPORTER_INDEX);
 	ret = PrefixMap_iterate(data->prefixmap, iter_function, user);
 	return ret;
+}
+
+char* Environment_expand_prefix(Environment* env, const char* prefix, const char* suffix)
+{
+	MyData* data = (MyData*) GetEnvironmentData(env,
+				INFO_MODEL_RULEMACHINE1_DATA_IMPORTER_INDEX);
+	return PrefixMap_expand_a(data->prefixmap, prefix, suffix);
 }
