@@ -75,14 +75,6 @@ static void add(Environment *env, UDFContext *udfc, UDFValue *out){
 	y = CLIPSValue_to_Number(env, cv2);
 	z = Number_add(x, y);
 	ret = CLIPSValue_from_Number(env, z);
-	switch(ret.header->type){
-		case INTEGER_TYPE:
-			fprintf(stderr, "correct type %d\n", ret.integerValue->contents);
-			break;
-		default:
-			fprintf(stderr, "wrong type\n");
-	}
-	
 	out->value = ret.value;
 }
 
