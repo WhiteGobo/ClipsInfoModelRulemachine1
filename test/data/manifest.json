@@ -339,5 +339,11 @@
 		"purpose": "test automatic registration of prefixes",
 		"premise": "data95-premise.clp",
 		"query": "data-ok-conclusion.rifps"
+	}, {
+		"name": "data96",
+		"@type": "PositiveEntailment",
+		"purpose": "test automatic registration of prefixes2",
+		"premise": "data96-premise.clp",
+		"query": "data-ok-conclusion.rifps"
 	}]
 }

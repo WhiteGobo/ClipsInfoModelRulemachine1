@@ -88,59 +88,18 @@ bool Environment_is_importable(Environment* env, CLIPSValue location_cv){
 
 int Environment_import_from_iri(Environment* env, const char* iri, const char* entailment){
 	int err;
-	CallbackConfig* config = Environment_get_importer_CallbackConfig(env);
-	//return err;
-
-	DRDFDataloader* dataloader = DRDFDataloader_new();
-	if (dataloader == NULL){
-		fprintf(stderr, "ERROR Environment_import_from_iri\n");
-		return 1;
-	}
-
-	Path2IriArray* qq = CallbackConfig_get_all_path2iri(config);
-
-	for (size_t i = 0; i<qq->len; i++){
-		Path2Iri x = qq->contents[i];
-		switch(DRDFDataloader_add_path_iri(dataloader, x.path, x.iri)){
-			case 0:
-				break;
-			default:
-				free_Path2IriArray(qq);
-				free_DRDFDataloader(dataloader);
-				fprintf(stderr, "Internal ERROR Environment_import_from_iri\n");
-				return 1;
-		}
-	}
-	free_Path2IriArray(qq);
-	RIFIGraph* graph = RIFIGraph_new();
-	if (graph == NULL){
-		free_DRDFDataloader(dataloader);
-		fprintf(stderr, "Internal ERROR Environment_import_from_iri\n");
-		return 1;
-	}
-	err = DRDFDataloader_load_data(dataloader, iri,
-					(TripleHandler*) RIFIGraph_add, graph);
-	free_DRDFDataloader(dataloader);
-	if(err != 0){
-		fprintf(stderr, "ERROR Environment_import_from_iri\n");
-		return 1;
-	}
-	RIFIData* data = RIFIGraph_to_RIFIData(graph, entailment);
-	if (data == NULL){
-		fprintf(stderr, "Internal Error.RIFIGraph_to_RIFIData failed\n");
-		return 1;
-	}
-	err = load_RIFIData_into_Environment(data, env);
-	if(err != 0){
-		fprintf(stderr, "Something went wrong during "
-				"load_RIFIData_into_environment\n");
-	}
+	DataDescription data;
+	data = Environment_get_import_data_from_iri(env, iri);
+	err = Environment_import_from_data(env, data.data, data.format, entailment);
+	free(data.data);
+	free(data.format);
 	return err;
 }
 
 static void set_prefixes(Environment* env, Mime2Rdf4C_ParserConfig* parser);
 int Environment_import_from_data(Environment* env, const char* data, const char* format, const char* entailment)
 {
+	if(data == NULL || format == NULL) return 1;
 	int64_t err;
 	Mime2Rdf4C_ParserConfig* parser;
 
