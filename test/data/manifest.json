@@ -351,5 +351,11 @@
 		"purpose": "test if baseiri is set for import to location",
 		"premise": "data97-premise.clp",
 		"query": "data-ok-conclusion.rifps"
+	}, {
+		"name": "data98",
+		"@type": "PositiveEntailment",
+		"purpose": "test if jsonld context is loadable when using import",
+		"premise": "data98-premise.clp",
+		"query": "data-ok-conclusion.rifps"
 	}]
 }

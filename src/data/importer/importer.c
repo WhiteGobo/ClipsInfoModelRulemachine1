@@ -22,6 +22,7 @@ extern int load_RIFIData_into_Environment(RIFIData* data, Environment *env);
 static CallbackConfig* Environment_get_importer_CallbackConfig(Environment* env);
 static void release_data(Environment*);
 static void take_prefixes(Environment*, Mime2Rdf4C_ParserConfig*);
+static int add_import_locations(Environment* env, Mime2Rdf4C_ParserConfig* parser);
 
 int Environment_register_ClipsInfoModelRulemachine1_data_importer(Environment* env)
 {
@@ -121,9 +122,14 @@ int Environment_import_from_data(Environment* env, const char* data, const char*
 		return 1;
 	}
 	if(baseiri != NULL){
-		fprintf(stderr, "setting baseiri: %s\n", baseiri);
+		//fprintf(stderr, "setting baseiri: %s\n", baseiri);
 		Mime2Rdf4C_set_baseiri(parser, baseiri);
 	}
+	if(0 != add_import_locations(env, parser)){
+		fprintf(stderr, "ERROR Environment_import_from_data(locations)\n");
+		return 1;
+	}
+
 	err = Mime2Rdf4C_parse(data, (TripleHandler*) RIFIGraph_add, graph, parser);
 	take_prefixes(env, parser);
 	free_Mime2Rdf4CParserConfig(parser);
@@ -137,6 +143,22 @@ int Environment_import_from_data(Environment* env, const char* data, const char*
 		fprintf(stderr, "ERROR Environment_import_from_data\n");
 	}
 	return err;
+}
+
+
+static int add_import_locations(Environment* env, Mime2Rdf4C_ParserConfig* parser)
+{
+	int err;
+	Path2IriArray* qq = Environment_get_local_import_location(env);
+	for(size_t i = 0; i < qq->len; i++){
+		err = Mime2Rdf4C_enable_LoadDocumentCallback_for_relativefiles(
+				parser, qq->contents[i].iri,
+				qq->contents[i].path);
+		if(err != 0){
+			return 1;
+		}
+	}
+	return 0;
 }
 
 

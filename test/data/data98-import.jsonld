@@ -1,0 +1,7 @@
+{
+  "@context": [
+    "data98-context.jsonld"
+  ],
+  "@id": "",
+  "InContextDefinedProperty": 1
+}
