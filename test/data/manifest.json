@@ -345,5 +345,11 @@
 		"purpose": "test automatic registration of prefixes2",
 		"premise": "data96-premise.clp",
 		"query": "data-ok-conclusion.rifps"
+	}, {
+		"name": "data97",
+		"@type": "PositiveEntailment",
+		"purpose": "test if baseiri is set for import to location",
+		"premise": "data97-premise.clp",
+		"query": "data-ok-conclusion.rifps"
 	}]
 }

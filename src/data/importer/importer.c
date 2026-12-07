@@ -90,14 +90,14 @@ int Environment_import_from_iri(Environment* env, const char* iri, const char* e
 	int err;
 	DataDescription data;
 	data = Environment_get_import_data_from_iri(env, iri);
-	err = Environment_import_from_data(env, data.data, data.format, entailment);
+	err = Environment_import_from_data(env, data.data, data.format, entailment, iri);
 	free(data.data);
 	free(data.format);
 	return err;
 }
 
 static void set_prefixes(Environment* env, Mime2Rdf4C_ParserConfig* parser);
-int Environment_import_from_data(Environment* env, const char* data, const char* format, const char* entailment)
+int Environment_import_from_data(Environment* env, const char* data, const char* format, const char* entailment, const char* baseiri)
 {
 	if(data == NULL || format == NULL) return 1;
 	int64_t err;
@@ -119,6 +119,10 @@ int Environment_import_from_data(Environment* env, const char* data, const char*
 		free_Mime2Rdf4CParserConfig(parser);
 		fprintf(stderr, "INTERNAL ERROR Environment_import_from_data\n");
 		return 1;
+	}
+	if(baseiri != NULL){
+		fprintf(stderr, "setting baseiri: %s\n", baseiri);
+		Mime2Rdf4C_set_baseiri(parser, baseiri);
 	}
 	err = Mime2Rdf4C_parse(data, (TripleHandler*) RIFIGraph_add, graph, parser);
 	take_prefixes(env, parser);

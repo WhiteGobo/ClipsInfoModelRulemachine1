@@ -23,7 +23,7 @@ Path2IriArray* Environment_get_local_import_location(Environment* env);
 void free_Path2IriArray(Path2IriArray*);
 
 int Environment_import_from_file(Environment* env, const char* filepath, const char* entailment);
-int Environment_import_from_data(Environment* env, const char* data, const char* format, const char* entailment);
+int Environment_import_from_data(Environment* env, const char* data, const char* format, const char* entailment, const char* baseiri);
 int Environment_import_from_iri(Environment* env, const char* iri, const char* entailment);
 char* Environment_generate_import_iri_from_path(Environment*, const char* path);
 DataDescription Environment_get_import_data_from_iri(Environment*, const char* iri);

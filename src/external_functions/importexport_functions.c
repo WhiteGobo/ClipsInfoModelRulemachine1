@@ -64,7 +64,7 @@ static void rif_load(Environment *env, UDFContext *udfc, UDFValue *out){
 		entailment_lit = NULL;
 		entailment_value = NULL;
 	}
-	err = Environment_import_from_data(env, data_value, format_value, entailment_value);
+	err = Environment_import_from_data(env, data_value, format_value, entailment_value, NULL);
 	if (err != 0){
 		fprintf(stderr, "Failed CIMR1_load_data_from_rdf\n");
 		UDFThrowError(udfc);
