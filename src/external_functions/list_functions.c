@@ -188,7 +188,8 @@ static void get(Environment *env, UDFContext *udfc, UDFValue *out){
 
 	ret = CLIPSValue_get_item(env, cv_list, index);
 	if (ret.header->type == VOID_TYPE){
-		fprintf(stderr, "func:get failed\n");
+		out->voidValue = VoidConstant(env);
+		//fprintf(stderr, "func:get failed\n");
 		//TODO dont throw error yet. Its just undefined so this isnt required to throw an error. But its dificult how to handle. Maybe return local so it will never fulfil any equality.
 		//UDFThrowError(udfc);
 		return;

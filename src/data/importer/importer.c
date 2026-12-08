@@ -72,7 +72,15 @@ bool Environment_is_importable(Environment* env, CLIPSValue location_cv){
 		return false;
 	}
 	CallbackConfig* config = Environment_get_importer_CallbackConfig(env);
-	fprintf(stderr, "WARNING Environment_is_importable is not fully implemetned\n");
+	DataDescription tmp = Environment_get_import_data_from_iri(env, val_location);
+	if(tmp.data != NULL){
+		ret = true;
+	} else {
+		ret = false;
+	}
+	free(tmp.data);
+	free(tmp.format);
+	/*
 	switch(Literal_get_type(location_lit)){
 		case URI:
 		case TYPEDLITERAL:
@@ -83,6 +91,7 @@ bool Environment_is_importable(Environment* env, CLIPSValue location_cv){
 		default:
 			ret = false;
 	}
+	*/
 	free_Literal(location_lit);
 	return ret;
 }

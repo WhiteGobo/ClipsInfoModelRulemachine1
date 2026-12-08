@@ -91,7 +91,7 @@ CLIPSValue CLIPSValue_get_item(Environment* env, CLIPSValue cv, int index){
 	}
 	index = normalize_index(index, f1->length);
 	if (index < 0){
-		fprintf(stderr, "CLIPSValue_get_item got index out of bounds\n");
+		//fprintf(stderr, "CLIPSValue_get_item got index out of bounds\n");
 		return ret;
 	}
 	ret.value = f1->contents[index].value;
@@ -209,7 +209,7 @@ CLIPSValue CLIPSValue_insert_before(Environment* env, CLIPSValue list, int posit
 	CLIPSValue *x;
 	position = normalize_index(position, f1->length);
 	if (position < 0){
-		fprintf(stderr, "ERROR insert_before: position out of bounds\n");
+		//fprintf(stderr, "ERROR insert_before: position out of bounds\n");
 		return void_value;
 	}
 	for(size_t i=0; i<position; i++){
@@ -267,7 +267,7 @@ CLIPSValue CLIPSValue_remove(Environment* env, CLIPSValue list, int position){
 	CLIPSValue *x;
 	position = normalize_index(position, f1->length);
 	if (position < 0){
-		fprintf(stderr, "ERROR remove: position out of bounds\n");
+		//fprintf(stderr, "ERROR remove: position out of bounds\n");
 		return void_value;
 	}
 	for(size_t i=0; i<f1->length; i++){
