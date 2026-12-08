@@ -55,7 +55,6 @@ char* Environment_export_rdf_data(Environment *env, const char* format){
 	if (cntxt.err != 0){
 		return NULL;
 	}
-	fprintf(stderr, "extract data\n");
 	return Mime2Rdf4C_finish(cntxt.serializer);
 }
 
