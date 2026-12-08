@@ -32,7 +32,7 @@ DataDescription CallbackConfig_get_data(CallbackConfig* cfg, const char* iri){
 	DataDescription ret = {.data= NULL, .format=NULL};
 	DataFindFeasibleFiles iter;
 	if(0 != initialize_DataFindFeasibleFiles(&iter, cfg, iri)){
-		fprintf(stderr, "ERROR CallbackConfig_get_data\n");
+		//fprintf(stderr, "ERROR CallbackConfig_get_data\n");
 		return ret;
 	}
 	for(NextFeasibleFile x = DataFindFeasibleFiles_next(&iter);
