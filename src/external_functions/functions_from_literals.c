@@ -13,7 +13,7 @@ void pred_literal_not_identical(Environment *env, UDFContext *udfc, UDFValue *ou
 	bool ret;
 	out->voidValue = VoidConstant(env);
 	if (!UDFFirstArgument(udfc, ANY_TYPE_BITS, &tmpudf)){
-		fprintf(stderr, "brubru err1\n");
+		fprintf(stderr, "ERROR pred_literal_not_identical(arg1)\n");
 		UDFThrowError(udfc);
 		return;
 	} else {
@@ -21,7 +21,7 @@ void pred_literal_not_identical(Environment *env, UDFContext *udfc, UDFValue *ou
 		x1 = Literal_from_CLIPSValue(env, tmpclips);
 	}
 	if(!UDFNextArgument(udfc, ANY_TYPE_BITS, &tmpudf)){
-		fprintf(stderr, "brubru err2\n");
+		fprintf(stderr, "ERROR pred_literal_not_identical(arg2)\n");
 		UDFThrowError(udfc);
 		return;
 	} else {

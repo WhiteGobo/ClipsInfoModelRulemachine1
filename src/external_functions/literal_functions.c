@@ -47,7 +47,7 @@ static void generate_string_lang(Environment *env, UDFContext *udfc, UDFValue *o
 	Literal *ret;
 	out->voidValue = VoidConstant(env);
 	if (!UDFFirstArgument(udfc, LEXEME_BITS, &tmpudf)){
-		fprintf(stderr, "brubru err1\n");
+		fprintf(stderr, "ERROR generate_string_lang\n");
 		UDFThrowError(udfc);
 		return;
 	}
@@ -55,7 +55,7 @@ static void generate_string_lang(Environment *env, UDFContext *udfc, UDFValue *o
 	value = first->contents;
 	if(1 < UDFArgumentCount(udfc)){
 		if (!UDFNextArgument(udfc, LEXEME_BITS, &tmpudf)){
-			fprintf(stderr, "brubru err1\n");
+			fprintf(stderr, "ERROR generate_string_lang\n");
 			UDFThrowError(udfc);
 			return;
 		}
@@ -83,7 +83,7 @@ static void generate_literal(Environment *env, UDFContext *udfc, UDFValue *out){
 	Literal *ret;
 	out->voidValue = VoidConstant(env);
 	if (!UDFFirstArgument(udfc, ANY_TYPE_BITS, &tmpudf)){
-		fprintf(stderr, "brubru err1\n");
+		fprintf(stderr, "ERROR generate_literal(arg1)\n");
 		UDFThrowError(udfc);
 		return;
 	}
@@ -91,7 +91,7 @@ static void generate_literal(Environment *env, UDFContext *udfc, UDFValue *out){
 	value = first->contents;
 	if(1 < UDFArgumentCount(udfc)){
 		if (!UDFNextArgument(udfc, LEXEME_BITS, &tmpudf)){
-			fprintf(stderr, "brubru err1\n");
+			fprintf(stderr, "ERROR generate_literal(arg2)\n");
 			UDFThrowError(udfc);
 			return;
 		}

@@ -33,7 +33,6 @@ CLIPSValue CLIPSValue_from_Time(Environment* env, Time x){
 	Literal* literal;
 	CLIPSValue ret;
 	tmpstring = Time_serialize(x);
-	fprintf(stderr, "brubru time serialize %s\n", tmpstring);
 	if (tmpstring == NULL){
 		ret.voidValue = VoidConstant(env);
 		return ret;

@@ -747,7 +747,7 @@ static void is_list(Environment *env, UDFContext *udfc, UDFValue *out)
 
 	out->voidValue = VoidConstant(env);
 	if (!UDFFirstArgument(udfc, ANY_TYPE_BITS, &tmpudf)){
-		fprintf(stderr, "brubru err1\n");
+		fprintf(stderr, "ERROR is_list(arg)\n");
 		UDFThrowError(udfc);
 		return;
 	}

@@ -27,10 +27,6 @@ void free_CallbackConfig(CallbackConfig* x){
 
 int CallbackConfig_add_local_location(CallbackConfig* cfg, const char* iri, const char* path){
 	if(cfg == NULL || iri == NULL || path == NULL){
-		if(cfg == NULL){fprintf(stderr, "brubru1\n");}
-		if(iri == NULL){fprintf(stderr, "brubru2\n");}
-		if(path == NULL){fprintf(stderr, "brubru3\n");}
-		fprintf(stderr, "brubru123\n");
 		return 1;
 	}
 	cfg->path2iri_list = Path2IriList_insert(cfg->path2iri_list, path, iri);
@@ -71,42 +67,6 @@ static char* Path2Iri_path2iri(Path2Iri* path2iri, const char* path, size_t lpat
 	sprintf(ret, "%s%s", path2iri->iri, path+lbasepath);
 	return ret;
 }
-
-/*
-char* CallbackConfig_iri2path(CallbackConfig*, const char* iri){
-	char* ret;
-	size_t liri = strlen(iri);
-	for(Path2IriList* x = cfg->path2iri_list; x != NULL; x = x->rest){
-		ret = Path2Iri_iri2path(&(x->first), iri, liri);
-		if(ret != NULL){
-			return ret;
-		}
-	}
-	return NULL;
-}
-
-static char* Path2Iri_iri2path(Path2Iri* path2iri, const char* iri, size_t liri)
-{
-	size_t lret;
-	char* ret;
-	int tmpi;
-	size_t lbaseiri = strlen(path2iri->iri);
-	if(lbaseiri > liri){
-		return NULL;
-	}
-	if(0 != memcmp(path2iri->iri, iri, lbaseiri)){
-		return NULL;
-	}
-	//We expect that path2iri->path and path2iri->iri ends with a separator
-	lret = strlen(path2iri->path) + liri - lbaseiri + 1;
-	ret = malloc(lret + 1);
-	if(ret == NULL){
-		fprintf(stderr, "CRITICAL ERROR malloc failed\n");
-	}
-	sprintf(ret, "%s%s", path2iri->path, path+lbaseiri);
-	return ret;
-}
-*/
 
 
 Path2IriArray* CallbackConfig_get_all_path2iri(CallbackConfig* cfg){
