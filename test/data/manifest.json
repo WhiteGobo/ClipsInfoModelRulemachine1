@@ -357,5 +357,11 @@
 		"purpose": "test if jsonld context is loadable when using import",
 		"premise": "data98-premise.clp",
 		"query": "data-ok-conclusion.rifps"
+	}, {
+		"name": "data99",
+		"@type": "PositiveEntailment",
+		"purpose": "test if import returns TRUE only on success",
+		"premise": "data99-premise.clp",
+		"query": "data-ok-conclusion.rifps"
 	}]
 }

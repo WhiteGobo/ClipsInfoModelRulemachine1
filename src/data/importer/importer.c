@@ -142,6 +142,10 @@ int Environment_import_from_data(Environment* env, const char* data, const char*
 	err = Mime2Rdf4C_parse(data, (TripleHandler*) RIFIGraph_add, graph, parser);
 	take_prefixes(env, parser);
 	free_Mime2Rdf4CParserConfig(parser);
+	if(err != 0){
+		free_RIFIGraph(graph);
+		return err;
+	}
 	RIFIData* rifidata = RIFIGraph_to_RIFIData(graph, entailment);
 	if (rifidata == NULL){
 		fprintf(stderr, "INTERNAL ERROR Environment_import_from_data\n");
