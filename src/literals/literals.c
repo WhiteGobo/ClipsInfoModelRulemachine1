@@ -4,6 +4,7 @@
 #include "struct_literal.h"
 #include "ClipsInfoModelRulemachine1_number.h"
 #include "namespace_XS.h"
+#include <CIriHelper_N3.h>
 
 
 Literal* Literal_from_CLIPSValue(Environment* env, CLIPSValue cv){
@@ -115,7 +116,7 @@ Literal* Literal_new_langliteral(const char* value, const char* lang){
 	if (value == NULL) return NULL;
 	ret = malloc(sizeof(Literal));
 	if (ret == NULL) return NULL;
-	ret->t = LITERAL_TERM;
+	ret->t = LIT_EXT_LANGLITERAL;
 	ret->value = malloc(strlen(value) + 1);
 	strcpy(ret->value, value);
 	if (lang == NULL){
@@ -124,6 +125,7 @@ Literal* Literal_new_langliteral(const char* value, const char* lang){
 		ret->suffix = malloc(strlen(lang) + 1);
 		strcpy(ret->suffix, lang);
 	}
+	ret->utf8value = NULL;
 	ret->type = LANGLITERAL;
 	return ret;
 }
@@ -133,7 +135,7 @@ Literal* Literal_new(const char* value, const char* datatype){
 	if (value == NULL) return NULL;
 	ret = malloc(sizeof(Literal));
 	if (ret == NULL) return NULL;
-	ret->t = LITERAL_TERM;
+	ret->t = LIT_EXT_TYPEDLITERAL;
 	ret->value = malloc(strlen(value) + 1);
 	strcpy(ret->value, value);
 	if (datatype == NULL){
@@ -142,6 +144,7 @@ Literal* Literal_new(const char* value, const char* datatype){
 		ret->suffix = malloc(strlen(datatype) + 1);
 		strcpy(ret->suffix, datatype);
 	}
+	ret->utf8value = NULL;
 	ret->type = TYPEDLITERAL;
 	return ret;
 }
@@ -158,7 +161,7 @@ Literal* Literal_new_iri(const char* x, size_t l){
 		fprintf(stderr, "CRITICAL ERROR: malloc failed\n");
 		return NULL;
 	}
-	ret->t = LITERAL_TERM;
+	ret->t = LIT_EXT_URI;
 	ret->type = URI;
 	ret->suffix = NULL;
 	ret->value = malloc(l +1);
@@ -168,6 +171,7 @@ Literal* Literal_new_iri(const char* x, size_t l){
 	}
 	memcpy(ret->value, x, l);
 	ret->value[l] = '\0';
+	ret->utf8value = NULL;
 	return ret;
 }
 
@@ -199,6 +203,7 @@ void free_Literal(Literal* x){
 			ReleaseLexeme(x->env, x->lexeme);
 			break;
 	}
+	free(x->utf8value);
 	free(x);
 }
 
@@ -212,13 +217,30 @@ static const char* Literal_lexeme_get_value(Literal *x){
 
 const char* Literal_get_value(Literal* x){
 	if (x == NULL) return NULL;
-	switch(x->type){
-		case URI:
-		case TYPEDLITERAL:
-		case LANGLITERAL:
-			return x->value;
-		case BNODE:
+	switch(x->t){
+		case LIT_INT_BNODE:
 			return x->lexeme->contents + 2;
+		case LIT_EXT_URI:
+		case LIT_EXT_BNODE:
+		case LIT_EXT_TYPEDLITERAL:
+		case LIT_EXT_LANGLITERAL:
+			return x->value;
+	}
+}
+
+const char* Literal_get_utf8_value(Literal* x){
+	if (x == NULL) return NULL;
+	switch(x->t){
+		case LIT_INT_BNODE:
+			return x->lexeme->contents + 2;
+		case LIT_EXT_URI:
+		case LIT_EXT_BNODE:
+		case LIT_EXT_TYPEDLITERAL:
+		case LIT_EXT_LANGLITERAL:
+			if(x->utf8value == NULL){
+				x->utf8value = n3_to_utf8(x->value);
+			}
+			return x->utf8value;
 	}
 }
 

@@ -35,6 +35,16 @@ bool Literal_equal(const Literal*, const Literal*);
 Literal* Literal_cast(const Literal*, const char* datatype);
 bool Literal_check_datatype(const Literal*, const char* datatype);
 void free_Literal(Literal*);
+
+/*
+ * This isnt the typical representation of literal. That would be N3 which uses
+ * escaped characters(\\, \n, \t, \' and \")
+ * and hexadecimal representations(\uXXXX or \UXXXXXXXX).
+ * Returns NULL when zero value '\0' is used.
+ */
+const char* Literal_get_utf8_value(Literal*);
+
+/* obsolete, use Literal_get_utf8_value instead */
 const char* Literal_get_value(Literal*);
 const char* Literal_get_lang(Literal*);
 const char* Literal_get_datatype(Literal*);

@@ -71,9 +71,10 @@
 
 // Hyphen (-), underscore (_), period (.), exclamation point (!), tilde (~), 
 // asterisk (*), apostrophe('), parentheses ('(' and ')') and hash mark (#)
-//Semicolon (;), forward slash (/), question mark (?), colon (:), at sign (@), 
+//Semicolon (;), forward slash (/), question mark (?), colon (:), 
 //ampersand (&), equals sign (=), plus sign (+), dollar sign ($), comma (,), 
 //square brackets ('[' and ']').
+//not @
 #define ALL_CASES_SPECIAL_SYMBOLS \
 			case 0x96:\
 			case 0x5f:\
@@ -89,7 +90,6 @@
 			case 0x2f:\
 			case 0x3f:\
 			case 0x3a:\
-			case 0x40:\
 			case 0x26:\
 			case 0x3D:\
 			case 0x2b:\

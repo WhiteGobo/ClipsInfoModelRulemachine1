@@ -17,12 +17,73 @@ typedef struct s_MyData {
 	PrefixMap* prefixmap;
 } MyData;
 
-extern int load_RIFIData_into_Environment(RIFIData* data, Environment *env);
+extern int load_RIFIGraph_into_Environment(RIFIGraph* graph, Environment* env, const char* entailment);
 
 static CallbackConfig* Environment_get_importer_CallbackConfig(Environment* env);
 static void release_data(Environment*);
 static void take_prefixes(Environment*, Mime2Rdf4C_ParserConfig*);
 static int add_import_locations(Environment* env, Mime2Rdf4C_ParserConfig* parser);
+static void set_prefixes(Environment* env, Mime2Rdf4C_ParserConfig* parser);
+static Mime2Rdf4C_ParserConfig* create_parser(Environment* env, const char* format, const char *baseiri);
+
+static Mime2Rdf4C_ParserConfig* create_parser(Environment* env, const char* format, const char *baseiri){
+	Mime2Rdf4C_ParserConfig* parser;
+	parser = Mime2Rdf4C_get_parser_from_ext(format);
+	if(parser == NULL){
+		parser = Mime2Rdf4C_get_parser_from_mediatype(format);
+	}
+	if(parser == NULL){
+		fprintf(stderr, "ERROR Environment_import_from_data(format)\n");
+		return NULL;
+	}
+
+	set_prefixes(env, parser);
+
+	if(baseiri != NULL){
+		//fprintf(stderr, "setting baseiri: %s\n", baseiri);
+		Mime2Rdf4C_set_baseiri(parser, baseiri);
+	}
+	if(0 != add_import_locations(env, parser)){
+		fprintf(stderr, "ERROR Environment_import_from_data(locations)\n");
+		return NULL;
+	}
+	return parser;
+}
+
+int Environment_import_from_data(Environment* env, const char* data, const char* format, const char* entailment, const char* baseiri)
+{
+	if(data == NULL || format == NULL) return 1;
+	int64_t err;
+	Mime2Rdf4C_ParserConfig* parser;
+
+	RIFIGraph* graph = RIFIGraph_new();
+	if (graph == NULL){
+		fprintf(stderr, "INTERNAL ERROR "
+				"Environment_import_from_data\n");
+		return 1;
+	}
+
+	parser = create_parser(env, format, baseiri);
+	if(parser == NULL){
+		return 1;
+	}
+	err = Mime2Rdf4C_parse(data,
+				(TripleHandler*) RIFIGraph_add, graph,
+				parser);
+	take_prefixes(env, parser);
+	free_Mime2Rdf4CParserConfig(parser);
+	if(err != 0){
+		free_RIFIGraph(graph);
+		return 2;
+	}
+	err = load_RIFIGraph_into_Environment(graph, env, entailment);
+	if(err != 0){
+		fprintf(stderr, "ERROR Environment_import_from_data\n");
+		return 3;
+	}
+	return 0;
+}
+
 
 int Environment_register_ClipsInfoModelRulemachine1_data_importer(Environment* env)
 {
@@ -106,57 +167,6 @@ int Environment_import_from_iri(Environment* env, const char* iri, const char* e
 	return err;
 }
 
-static void set_prefixes(Environment* env, Mime2Rdf4C_ParserConfig* parser);
-int Environment_import_from_data(Environment* env, const char* data, const char* format, const char* entailment, const char* baseiri)
-{
-	if(data == NULL || format == NULL) return 1;
-	int64_t err;
-	Mime2Rdf4C_ParserConfig* parser;
-
-	parser = Mime2Rdf4C_get_parser_from_ext(format);
-	if(parser == NULL){
-		parser = Mime2Rdf4C_get_parser_from_mediatype(format);
-	}
-	if(parser == NULL){
-		fprintf(stderr, "ERROR Environment_import_from_data(format)\n");
-		return 1;
-	}
-
-	set_prefixes(env, parser);
-
-	RIFIGraph* graph = RIFIGraph_new();
-	if (graph == NULL){
-		free_Mime2Rdf4CParserConfig(parser);
-		fprintf(stderr, "INTERNAL ERROR Environment_import_from_data\n");
-		return 1;
-	}
-	if(baseiri != NULL){
-		//fprintf(stderr, "setting baseiri: %s\n", baseiri);
-		Mime2Rdf4C_set_baseiri(parser, baseiri);
-	}
-	if(0 != add_import_locations(env, parser)){
-		fprintf(stderr, "ERROR Environment_import_from_data(locations)\n");
-		return 1;
-	}
-
-	err = Mime2Rdf4C_parse(data, (TripleHandler*) RIFIGraph_add, graph, parser);
-	take_prefixes(env, parser);
-	free_Mime2Rdf4CParserConfig(parser);
-	if(err != 0){
-		free_RIFIGraph(graph);
-		return err;
-	}
-	RIFIData* rifidata = RIFIGraph_to_RIFIData(graph, entailment);
-	if (rifidata == NULL){
-		fprintf(stderr, "INTERNAL ERROR Environment_import_from_data\n");
-		return 1;
-	}
-	err = load_RIFIData_into_Environment(rifidata, env);
-	if(err != 0){
-		fprintf(stderr, "ERROR Environment_import_from_data\n");
-	}
-	return err;
-}
 
 
 static int add_import_locations(Environment* env, Mime2Rdf4C_ParserConfig* parser)

@@ -7,6 +7,8 @@
 #include "ClipsInfoModelRulemachine1_string.h"
 #include <AdvancedCDatatypesTime.h>
 
+#include <CIriHelper_N3.h>
+
 
 static CLIPSValue CLIPSValue_from_decimal(Environment*, const char* value, const char* datatype);
 static CLIPSValue CLIPSValue_from_string(Environment*, const char* value, const char* datatype);
@@ -192,8 +194,10 @@ static CLIPSValue CLIPSValue_from_typed_langliteral(Environment* env, const char
 CLIPSValue CLIPSValue_from_langliteral(Environment* env, const char* value, const char* lang){
 	//return generate_clipsvalue_from_langliteral(env, value, lang);
 	char *value_enc,  *content;
+	char *value_n3;
 	CLIPSValue ret;
-	value_enc = CIMR1_string_encode_for_uri(value, strlen(value));
+	value_n3 = normalize_as_n3(value, strlen(value));
+	value_enc = CIMR1_string_encode_for_uri(value_n3, strlen(value_n3));
 	if (lang != NULL){
 		content = malloc(strlen(value_enc) + strlen(lang) + 3);
 		sprintf(content, "%s@@%s", value_enc, lang);
@@ -209,8 +213,10 @@ CLIPSValue CLIPSValue_from_langliteral(Environment* env, const char* value, cons
 
 CLIPSValue CLIPSValue_from_any(Environment* env, const char* value, const char* datatype){
 	char *value_enc,  *content;
+	char *value_n3;
 	CLIPSValue ret;
-	value_enc = CIMR1_string_encode_for_uri(value, strlen(value));
+	value_n3 = normalize_as_n3(value, strlen(value));
+	value_enc = CIMR1_string_encode_for_uri(value_n3, strlen(value_n3));
 	if (
 			datatype != NULL
 			//|| ISURI(datatype, datatype_length, _RDF_string_)

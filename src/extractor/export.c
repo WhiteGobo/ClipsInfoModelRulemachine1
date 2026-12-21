@@ -5,6 +5,7 @@
 #include "shared_information.h"
 
 #include <RIFImporterDebug.h>
+#include "ClipsInfoModelRulemachine1_data_importer.h"
 
 static RIFIData* get_all_data(Environment *env);
 static RIFIData* get_frame_data(Environment *env);
@@ -18,6 +19,7 @@ static RIFIAtom* Fact_to_RIFIAtom(Environment* env, Fact*);
 static RIFISubclass* Fact_to_RIFISubclass(Environment* env, Fact*);
 static RIFIMember* Fact_to_RIFIMember(Environment* env, Fact*);
 static RIFIEqual* Fact_to_RIFIEqual(Environment* env, Fact*);
+static void set_prefixes(Environment* env, RDFSerializer* ser);
 
 char* Environment_export_rif_data(Environment *env, const char* format){
 	int err;
@@ -40,10 +42,21 @@ char* Environment_export_rif_data(Environment *env, const char* format){
 			return NULL;
 		}
 	}
+	set_prefixes(env, serializer);
 	err = RIFIData_send_as_rdf(data,
 			(TripleHandler*) Mime2Rdf4C_add, serializer);
 	ret = Mime2Rdf4C_finish(serializer);
 	return ret;
+}
+
+static bool iter_set_prefix(const char* label, const char* iri, void* user);
+static void set_prefixes(Environment* env, RDFSerializer* ser){
+	Environment_iterate_over_prefixes(env, iter_set_prefix, ser);
+}
+static bool iter_set_prefix(const char* label, const char* iri, void* user){
+	int err;
+	err = RDFSerializer_set_prefix((RDFSerializer*) user, label, iri);
+	return true;
 }
 
 

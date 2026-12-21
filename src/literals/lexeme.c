@@ -15,11 +15,15 @@ Literal* Literal_from_CLIPSString(Environment* env, CLIPSLexeme* x){
 	size_t suffix_length, value_length;
 	value_length = 0;
 	for(const char* tmp=x->contents; *tmp != '\0'; tmp++){
-		if(*tmp == '@'){
+		if(*tmp == '\\'){
+			tmp++;
+			value_length++;
+		} else if(*tmp == '@'){
 			if(tmp[1] != '@'){
 				WriteString(env, STDERR, "ERROR ");
 				WriteString(env, STDERR, x->contents);
-				WriteString(env, STDERR, " is broken literal\n");
+				WriteString(env, STDERR,
+						" is broken lang literal\n");
 				return NULL;
 			}
 			lang = tmp+2;
@@ -29,7 +33,8 @@ Literal* Literal_from_CLIPSString(Environment* env, CLIPSLexeme* x){
 			if(tmp[1] != '^'){
 				WriteString(env, STDERR, "ERROR ");
 				WriteString(env, STDERR, x->contents);
-				WriteString(env, STDERR, " is broken literal\n");
+				WriteString(env, STDERR,
+						" is broken typed literal\n");
 				return NULL;
 			}
 			type = tmp+2;
@@ -97,10 +102,11 @@ static Literal* Literal_from_bnode(Environment* env, CLIPSLexeme* x){
 		WriteString(env, STDERR, "CRITICAL ERROR: malloc failed\n");
 		return NULL;
 	}
-	ret->t = LITERAL_LEXEME;
+	ret->t = LIT_INT_BNODE;
 	ret->type = BNODE;
 	ret->env = env;
 	ret->lexeme = x;
 	RetainLexeme(env, x);
+	ret->utf8value = NULL;
 	return ret;
 }

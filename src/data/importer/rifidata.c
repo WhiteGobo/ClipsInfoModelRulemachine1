@@ -237,3 +237,13 @@ int load_RIFIData_into_Environment(RIFIData* data, Environment *env){
 	return 0;
 }
 
+int load_RIFIGraph_into_Environment(RIFIGraph* graph, Environment* env, const char* entailment){
+	int err;
+	RIFIData* rifidata = RIFIGraph_to_RIFIData(graph, entailment);
+	if (rifidata == NULL){
+		fprintf(stderr, "INTERNAL ERROR Environment_import_from_data\n");
+		return 1;
+	}
+	err = load_RIFIData_into_Environment(rifidata, env);
+	return err;
+}

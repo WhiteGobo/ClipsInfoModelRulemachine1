@@ -19,6 +19,7 @@ target_link_libraries(ClipsInfoModelRulemachine1_literals PRIVATE
 	ClipsInfoModelRulemachine1_number
 	ClipsInfoModelRulemachine1_time
 	ClipsInfoModelRulemachine1_string
+	CIriHelper
 )
 
 target_include_directories(ClipsInfoModelRulemachine1_literals PUBLIC

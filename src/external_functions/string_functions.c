@@ -589,7 +589,7 @@ static void myprint(Environment *env, UDFContext *udfc, UDFValue *out){
 	out->lexemeValue = CreateBoolean(env, ret);
 	for(size_t i= 0; i<argcount; i++){
 		tmplit = UDF_get_nth_as_literal(env, udfc, i+1);
-		tmpstr = Literal_get_value(tmplit);
+		tmpstr = Literal_get_utf8_value(tmplit);
 		//STDOUT is defined in clips.h and is the symbol stdout
 		if(tmpstr != NULL){
 			WriteString(env, STDOUT, tmpstr);
