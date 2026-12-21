@@ -32,6 +32,7 @@ Literal* Literal_from_CLIPSValue(Environment* env, CLIPSValue cv){
 
 CLIPSValue Literal_to_CLIPSValue_plain(Environment* env, const Literal* x){
 	CLIPSValue ret;
+	const char* value;
 	CLIPSValue void_value = {.voidValue = VoidConstant(env)};
 	Func_CLIPSValueFromLiteralValue* gen;
 	if(x == NULL){
@@ -45,7 +46,8 @@ CLIPSValue Literal_to_CLIPSValue_plain(Environment* env, const Literal* x){
 			return CLIPSValue_from_langliteral(env, x->value, x->suffix);
 		case TYPEDLITERAL:
 			gen = CLIPSValue_from_any;
-			return gen(env, x->value, x->suffix);
+			value = Literal_get_utf8_value(x);
+			return gen(env, value, x->suffix);
 		case BNODE:
 			if (x->env != env){
 				WriteString(env, STDERR, "ERROR Literal_to_CLIPSValue ");
@@ -63,6 +65,7 @@ CLIPSValue Literal_to_CLIPSValue_plain(Environment* env, const Literal* x){
 CLIPSValue Literal_to_CLIPSValue(Environment* env, const Literal* x){
 	CLIPSValue ret;
 	CLIPSValue void_value = {.voidValue = VoidConstant(env)};
+	const char* value;
 	Func_CLIPSValueFromLiteralValue* gen;
 	if(x == NULL){
 		return void_value;
@@ -75,7 +78,8 @@ CLIPSValue Literal_to_CLIPSValue(Environment* env, const Literal* x){
 			return CLIPSValue_from_langliteral(env, x->value, x->suffix);
 		case TYPEDLITERAL:
 			gen =get_literal_generator_from_datatype(env, x->suffix);
-			return gen(env, x->value, x->suffix);
+			value = Literal_get_utf8_value(x);
+			return gen(env, value, x->suffix);
 		case BNODE:
 			if (x->env != env){
 				WriteString(env, STDERR, "ERROR Literal_to_CLIPSValue ");

@@ -196,7 +196,7 @@ CLIPSValue CLIPSValue_from_langliteral(Environment* env, const char* value, cons
 	char *value_enc,  *content;
 	char *value_n3;
 	CLIPSValue ret;
-	value_n3 = normalize_as_n3(value, strlen(value));
+	value_n3 = utf8_to_n3(value, strlen(value));
 	value_enc = CIMR1_string_encode_for_uri(value_n3, strlen(value_n3));
 	if (lang != NULL){
 		content = malloc(strlen(value_enc) + strlen(lang) + 3);
@@ -215,7 +215,7 @@ CLIPSValue CLIPSValue_from_any(Environment* env, const char* value, const char* 
 	char *value_enc,  *content;
 	char *value_n3;
 	CLIPSValue ret;
-	value_n3 = normalize_as_n3(value, strlen(value));
+	value_n3 = utf8_to_n3(value, strlen(value));
 	value_enc = CIMR1_string_encode_for_uri(value_n3, strlen(value_n3));
 	if (
 			datatype != NULL
