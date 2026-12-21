@@ -38,14 +38,14 @@ static void rif_load(Environment *env, UDFContext *udfc, UDFValue *out){
 	const char *data_value, *format_value, *entailment_value;
 
 	data_lit = UDF_get_nth_as_literal(env, udfc, 1);
-	data_value = Literal_get_value(data_lit);
+	data_value = Literal_get_utf8_value(data_lit);
 	if(data_value == NULL){
 		fprintf(stderr, "ERROR rif-load failed(data value)\n");
 		UDFThrowError(udfc);
 		return;
 	}
 	format_lit = UDF_get_nth_as_literal(env, udfc, 2);
-	format_value = Literal_get_value(format_lit);
+	format_value = Literal_get_utf8_value(format_lit);
 	if(format_value == NULL){
 		fprintf(stderr, "ERROR rif-load failed(format value)\n");
 		UDFThrowError(udfc);

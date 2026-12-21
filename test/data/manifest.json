@@ -90,6 +90,12 @@
 		"purpose": "test RIF entailment equal unspecified",
 		"premise": "data14-premise.clp",
 		"query": "data01-conclusion.ttl"
+	}, {
+		"@type": "PositiveEntailment",
+		"name": "data16",
+		"purpose": "test if n3 characters are read correctly in literals",
+		"premise": "data16-premise.clp",
+		"query": "data-ok-conclusion.rifps"
         }, {
 		"name": "data20",
 		"purpose": "test triple entailment for given entailment",

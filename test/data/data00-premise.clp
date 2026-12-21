@@ -9,10 +9,15 @@
 	(println "test "(gen-literal "1" "http://www.w3.org/2001/XMLSchema#decimal"))
 	(println "test "(gen-literal "1" "http://www.w3.org/2001/XMLSchema#integer"))
 	(println "test "(gen-literal "1" "http://www.w3.org/2001/XMLSchema#boolean"))
+	(facts)
+	(matches rule0)
+)
+(deffacts fact0
+	(Atom (op 1) (args (gen-literal "Hello World!")))
 )
 
 (defrule rule0
-	(test (eq "Hello%20World!" (gen-literal "Hello World!")))
+	(Atom (op 1) (args "Hello%20World!"))
 	(test (eq (gen-literal "Hello World!") (gen-literal "Hello World!" "http://www.w3.org/2001/XMLSchema#string")))
 	(test (eq "Hello%20World!^^http://example.com/customdatatype" (gen-literal "Hello World!" "http://example.com/customdatatype")))
 	(test (eq "Hello%20World!@@" (gen-string-lang "Hello World!")))
@@ -22,6 +27,7 @@
 
 	(test (eq TRUE (gen-literal "1" "http://www.w3.org/2001/XMLSchema#boolean")))
 	(test (eq FALSE (gen-literal "0" "http://www.w3.org/2001/XMLSchema#boolean")))
+
 	=>
 	(<http://white.gobo/ClipsInfoModelRulemachine1#import> "http://example.com/data-ok-import")
 )
