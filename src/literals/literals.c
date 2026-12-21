@@ -121,8 +121,9 @@ Literal* Literal_new_langliteral(const char* value, const char* lang){
 	ret = malloc(sizeof(Literal));
 	if (ret == NULL) return NULL;
 	ret->t = LIT_EXT_LANGLITERAL;
-	ret->value = malloc(strlen(value) + 1);
-	strcpy(ret->value, value);
+	ret->value = utf8_to_n3(value, strlen(value));
+	//ret->value = malloc(strlen(value) + 1);
+	//strcpy(ret->value, value);
 	if (lang == NULL){
 		ret->suffix = NULL;
 	} else {
@@ -140,8 +141,9 @@ Literal* Literal_new(const char* value, const char* datatype){
 	ret = malloc(sizeof(Literal));
 	if (ret == NULL) return NULL;
 	ret->t = LIT_EXT_TYPEDLITERAL;
-	ret->value = malloc(strlen(value) + 1);
-	strcpy(ret->value, value);
+	//ret->value = malloc(strlen(value) + 1);
+	//strcpy(ret->value, value);
+	ret->value = utf8_to_n3(value, strlen(value));
 	if (datatype == NULL){
 		ret->suffix = NULL;
 	} else {

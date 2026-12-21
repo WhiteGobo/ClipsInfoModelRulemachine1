@@ -376,7 +376,7 @@ static void escape_html_uri(Environment *env, UDFContext *udfc, UDFValue *out){
 	const char *first;
 	out->voidValue = VoidConstant(env);
 	first_lit = UDF_get_nth_as_literal(env, udfc, 1);
-	first = Literal_get_value(first_lit);
+	first = Literal_get_utf8_value(first_lit);
 	if (first == NULL){
 		fprintf(stderr, "PlainLiteral_from_string_lang failed(value)\n");
 		UDFThrowError(udfc);

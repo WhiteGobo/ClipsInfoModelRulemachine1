@@ -23,6 +23,12 @@ static bool literal_roundtrip(Environment* env, const char* value){
 	Literal *lit1, *lit2;
 	lit1 = Literal_new(value, NULL);
 	tmpcv = Literal_to_CLIPSValue(env, lit1);
+	err = strcmp(value, Literal_get_utf8_value(lit1));
+	if(err != 0){
+		fprintf(stderr, "Before Roundtrip failed: \"%s\"\n", value);
+		free_Literal(lit1);
+		return false;
+	}
 	lit2 = Literal_from_CLIPSValue(env, tmpcv);
 	err = strcmp(
 			Literal_get_utf8_value(lit1),
@@ -31,6 +37,7 @@ static bool literal_roundtrip(Environment* env, const char* value){
 	if(err != 0){
 		fprintf(stderr, "Roundtrip failed with \"%s\"\n", value);
 	}
+	fprintf(stderr, "After Roundtrip:\"%s\"\n", Literal_get_utf8_value(lit2));
 	free_Literal(lit1);
 	free_Literal(lit2);
 	return err == 0;
