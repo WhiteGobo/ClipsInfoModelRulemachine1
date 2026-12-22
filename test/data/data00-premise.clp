@@ -14,14 +14,15 @@
 )
 (deffacts fact0
 	(Atom (op 1) (args (gen-literal "Hello World!")))
+	(Atom (op 2) (args (gen-literal "Hello World!" "http://www.w3.org/2001/XMLSchema#string")))
 )
 
 (defrule rule0
-	(Atom (op 1) (args "Hello%20World!"))
-	(test (eq (gen-literal "Hello World!") (gen-literal "Hello World!" "http://www.w3.org/2001/XMLSchema#string")))
-	(test (eq "Hello%20World!^^http://example.com/customdatatype" (gen-literal "Hello World!" "http://example.com/customdatatype")))
-	(test (eq "Hello%20World!@@" (gen-string-lang "Hello World!")))
-	(test (eq "Hello%20World!@@en" (gen-string-lang "Hello World!" "en")))
+	(Atom (op 1) (args "Hello World!"))
+	(Atom (op 2) (args "Hello World!"))
+	(test (eq "Hello World!^^http://example.com/customdatatype" (gen-literal "Hello World!" "http://example.com/customdatatype")))
+	(test (eq "Hello World!@@" (gen-string-lang "Hello World!")))
+	(test (eq "Hello World!@@en" (gen-string-lang "Hello World!" "en")))
 	(test (eq 1 (gen-literal "1" "http://www.w3.org/2001/XMLSchema#decimal")))
 	(test (eq 1 (gen-literal "1" "http://www.w3.org/2001/XMLSchema#integer")))
 

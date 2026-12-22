@@ -43,15 +43,18 @@ Literal* Literal_from_CLIPSString(Environment* env, CLIPSLexeme* x){
 		}
 		value_length++;
 	}
-	ret_value = CIMR1_percent_decode(x->contents, value_length);
+	//ret_value = CIMR1_percent_decode(x->contents, value_length);
+	ret_value = malloc(value_length+1);
 	if (ret_value == NULL){
 		return NULL;
 	}
+	memcpy(ret_value, x->contents, value_length);
+	ret_value[value_length] = '\0';
 
 	if(lang != NULL){
-		ret = Literal_new_langliteral(ret_value, lang);
+		ret = Literal_new_langliteral_from_n3(ret_value, lang);
 	} else {
-		ret = Literal_new(ret_value, type);
+		ret = Literal_new_from_n3(ret_value, type);
 	}
 	free(ret_value);
 	return ret;

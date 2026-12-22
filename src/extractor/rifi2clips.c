@@ -3,6 +3,8 @@
 #include "ClipsInfoModelRulemachine1_localnode.h"
 #include "ClipsInfoModelRulemachine1_list.h"
 
+#include <CIriHelper_N3.h>
+
 
 
 typedef struct imr1_import_context {
@@ -29,6 +31,7 @@ static Multifield* generate_clipsmultifield_from_termlist(Environment* env, IMR1
 
 
 CLIPSValue CLIPSValue_from_RIFITerm(Environment* env, IMR1ImportContext* cntxt, const RIFITerm* term){
+	char* utf8val;
 	Literal* tmplit;
 	CLIPSValue retvoid, tmprest, ret;
 	retvoid.voidValue = VoidConstant(env);
@@ -41,10 +44,14 @@ CLIPSValue CLIPSValue_from_RIFITerm(Environment* env, IMR1ImportContext* cntxt, 
 			tmplit = Literal_new_iri(term->value, strlen(term->value));
 			break;
 		case RIF_TypedLiteral:
-			tmplit = Literal_new(term->value, term->suffix);
+			utf8val = n3_to_utf8(term->value);
+			tmplit = Literal_new(utf8val, term->suffix);
+			free(utf8val);
 			break;
 		case RIF_LangLiteral:
-			tmplit = Literal_new_langliteral(term->value, term->suffix);
+			utf8val = n3_to_utf8(term->value);
+			tmplit = Literal_new_langliteral(utf8val, term->suffix);
+			free(utf8val);
 			break;
 		case RIF_List:
 			tmprest = CLIPSValue_from_RIFITerm(env, cntxt, term->rest);

@@ -52,6 +52,17 @@
 	(Atom (op 17) (args
 		(<http://www.w3.org/2007/rif-builtin-function#replace> "abcd" (gen-literal "(ab)|(a)") (gen-literal "[1=$1][2=$2]"))))
 	(Atom (op 18) (args (<http://www.w3.org/2007/rif-builtin-predicate#contains> "foobar" "foo")))
+	(Atom (op 19) (args (<http://www.w3.org/2007/rif-builtin-predicate#starts-with> "foobar" "foo")))
+	(Atom (op 20) (args (<http://www.w3.org/2007/rif-builtin-predicate#ends-with> "foobar" "bar")))
+	(Atom (op 21) (args
+		(<http://www.w3.org/2007/rif-builtin-predicate#matches> "abracadabra" (gen-literal "^a.*a$"))
+	))
+	(Atom (op 22) (args
+		(<http://www.w3.org/2007/rif-builtin-predicate#is-literal-anyURI>
+			(gen-literal
+				"http://www.example.org"
+				"http://www.w3.org/2001/XMLSchema#anyURI"))
+	))
 )
 
 
@@ -102,24 +113,24 @@
      	;(test (eq "bar"
 	;	(<http://www.w3.org/2007/rif-builtin-function#substring-after> "foobar" "foo")
 	;))
-	(Atom (op 17) (args =(gen-literal "[1=ab][2=]cd")))
+	(Atom (op 17) (args "[1=ab][2=]cd"))
      	;(test (eq (gen-literal "[1=ab][2=]cd")
 	;	(<http://www.w3.org/2007/rif-builtin-function#replace> "abcd" (gen-literal "(ab)|(a)") (gen-literal "[1=$1][2=$2]"))
 	;))
-	;(Atom (op 18) (args TRUE))
-	(test (<http://www.w3.org/2007/rif-builtin-predicate#contains> "foobar" "foo"))
-	;(Atom (op 19) ())
-	(test (<http://www.w3.org/2007/rif-builtin-predicate#starts-with> "foobar" "foo"))
-	;(Atom (op 20) ())
-	(test (<http://www.w3.org/2007/rif-builtin-predicate#ends-with> "foobar" "bar"))
-	;(Atom (op 21) ())
-	(test (<http://www.w3.org/2007/rif-builtin-predicate#matches> "abracadabra" (gen-literal "^a.*a$")))
-	;(Atom (op 22) ())
-     	(test (<http://www.w3.org/2007/rif-builtin-predicate#is-literal-anyURI>
-		(gen-literal "http://www.example.org" "http://www.w3.org/2001/XMLSchema#anyURI" ) ))
-	;(Atom (op 23) ())
+	(Atom (op 18) (args TRUE))
+	;(test (<http://www.w3.org/2007/rif-builtin-predicate#contains> "foobar" "foo"))
+	(Atom (op 19) (args TRUE))
+	;(test (<http://www.w3.org/2007/rif-builtin-predicate#starts-with> "foobar" "foo"))
+	(Atom (op 20) (args TRUE))
+	;(test (<http://www.w3.org/2007/rif-builtin-predicate#ends-with> "foobar" "bar"))
+	(Atom (op 21) (args TRUE $?))
+	;(test (<http://www.w3.org/2007/rif-builtin-predicate#matches> "abracadabra" (gen-literal "^a.*a$")))
+	(Atom (op 22) (args TRUE))
+     	;(test (<http://www.w3.org/2007/rif-builtin-predicate#is-literal-anyURI>
+	;	(gen-literal "http://www.example.org" "http://www.w3.org/2001/XMLSchema#anyURI" ) ))
+	;(Atom (op 23) (args TRUE))
 	(test (<http://www.w3.org/2007/rif-builtin-predicate#is-literal-not-anyURI> 1 ))
-	;(Atom (op 24) ())
+	;(Atom (op 24) (args TRUE))
 	(test (<http://www.w3.org/2007/rif-builtin-predicate#is-literal-anyURI>
 		(<http://www.w3.org/2001/XMLSchema#anyURI> "http://www.example.org"  )))
 	=>

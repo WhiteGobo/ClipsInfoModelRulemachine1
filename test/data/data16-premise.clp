@@ -11,7 +11,7 @@
 )
 
 (defrule rule1
-	(Atom (args "special%20value%5Cnnextline"))
+	(Atom (args "special value\\nnextline"))
 	=>
 	(AssertAtom <http://example.com/ok>)
 )

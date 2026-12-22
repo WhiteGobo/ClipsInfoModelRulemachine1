@@ -4,7 +4,6 @@
 
 [] a rif:Atom ;
     rif:args ( [ a rif:Const ;
-                rif:value """special value
-nextline"""^^xsd:string ] ) ;
+                rif:value "special value\nnextline"^^xsd:string ] ) ;
     rif:op [ a rif:Const ;
             rif:constIRI "http://example.org/example#Base"^^xsd:anyURI ] .

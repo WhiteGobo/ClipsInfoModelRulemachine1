@@ -46,8 +46,8 @@ CLIPSValue Literal_to_CLIPSValue_plain(Environment* env, const Literal* x){
 			return CLIPSValue_from_langliteral(env, x->value, x->suffix);
 		case TYPEDLITERAL:
 			gen = CLIPSValue_from_any;
-			value = Literal_get_utf8_value(x);
-			return gen(env, value, x->suffix);
+			//value = Literal_get_utf8_value(x);
+			return gen(env, x->value, x->suffix);
 		case BNODE:
 			if (x->env != env){
 				WriteString(env, STDERR, "ERROR Literal_to_CLIPSValue ");
@@ -78,8 +78,9 @@ CLIPSValue Literal_to_CLIPSValue(Environment* env, const Literal* x){
 			return CLIPSValue_from_langliteral(env, x->value, x->suffix);
 		case TYPEDLITERAL:
 			gen =get_literal_generator_from_datatype(env, x->suffix);
-			value = Literal_get_utf8_value(x);
-			return gen(env, value, x->suffix);
+			//value = Literal_get_utf8_value(x);
+			//return gen(env, value, x->suffix);
+			return gen(env, x->value, x->suffix);
 		case BNODE:
 			if (x->env != env){
 				WriteString(env, STDERR, "ERROR Literal_to_CLIPSValue ");
@@ -117,13 +118,27 @@ bool Literal_equal(const Literal* x, const Literal* y){
 
 Literal* Literal_new_langliteral(const char* value, const char* lang){
 	Literal* ret;
+	char *n3value_1 = utf8_to_n3(value, strlen(value));
+	char *n3value_2 = encode_additional_characters_in_n3(n3value_1, "@^");
+	if (n3value_2 == NULL){
+		free(n3value_1);
+		return NULL;
+	}
+	ret = Literal_new_langliteral_from_n3(n3value_2, lang);
+	free(n3value_1);
+	free(n3value_2);
+	return ret;
+}
+
+Literal* Literal_new_langliteral_from_n3(const char* value, const char* lang){
+	Literal* ret;
 	if (value == NULL) return NULL;
 	ret = malloc(sizeof(Literal));
 	if (ret == NULL) return NULL;
 	ret->t = LIT_EXT_LANGLITERAL;
-	ret->value = utf8_to_n3(value, strlen(value));
-	//ret->value = malloc(strlen(value) + 1);
-	//strcpy(ret->value, value);
+	//ret->value = utf8_to_n3(value, strlen(value));
+	ret->value = malloc(strlen(value) + 1);
+	strcpy(ret->value, value);
 	if (lang == NULL){
 		ret->suffix = NULL;
 	} else {
@@ -135,15 +150,15 @@ Literal* Literal_new_langliteral(const char* value, const char* lang){
 	return ret;
 }
 
-Literal* Literal_new(const char* value, const char* datatype){
+Literal* Literal_new_from_n3(const char* value, const char* datatype){
 	Literal* ret;
 	if (value == NULL) return NULL;
 	ret = malloc(sizeof(Literal));
 	if (ret == NULL) return NULL;
 	ret->t = LIT_EXT_TYPEDLITERAL;
-	//ret->value = malloc(strlen(value) + 1);
-	//strcpy(ret->value, value);
-	ret->value = utf8_to_n3(value, strlen(value));
+	ret->value = malloc(strlen(value) + 1);
+	strcpy(ret->value, value);
+	//ret->value = utf8_to_n3(value, strlen(value));
 	if (datatype == NULL){
 		ret->suffix = NULL;
 	} else {
@@ -152,6 +167,20 @@ Literal* Literal_new(const char* value, const char* datatype){
 	}
 	ret->utf8value = NULL;
 	ret->type = TYPEDLITERAL;
+	return ret;
+}
+
+Literal* Literal_new(const char* value, const char* datatype){
+	Literal* ret;
+	char *n3value_1 = utf8_to_n3(value, strlen(value));
+	char *n3value_2 = encode_additional_characters_in_n3(n3value_1, "@^");
+	if (n3value_2 == NULL){
+		free(n3value_1);
+		return NULL;
+	}
+	ret = Literal_new_from_n3(n3value_2, datatype);
+	free(n3value_1);
+	free(n3value_2);
 	return ret;
 }
 

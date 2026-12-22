@@ -566,9 +566,9 @@ static void matches(Environment *env, UDFContext *udfc, UDFValue *out){
 	const char *first, *second;
 	out->voidValue = VoidConstant(env);
 	first_lit = UDF_get_nth_as_literal(env, udfc, 1);
-	first = Literal_get_value(first_lit);
+	first = Literal_get_utf8_value(first_lit);
 	second_lit = UDF_get_nth_as_literal(env, udfc, 2);
-	second = Literal_get_value(second_lit);
+	second = Literal_get_utf8_value(second_lit);
 	if (first == NULL || second == NULL){
 		fprintf(stderr, "PlainLiteral_from_string_lang failed(value)\n");
 		UDFThrowError(udfc);

@@ -19,16 +19,20 @@ int main(int argc, char *argv[]){
 
 static bool literal_roundtrip(Environment* env, const char* value){
 	int err;
+	fprintf(stderr, "\nroundtrip: %s\n", value);
 	CLIPSValue tmpcv;
 	Literal *lit1, *lit2;
 	lit1 = Literal_new(value, NULL);
-	tmpcv = Literal_to_CLIPSValue(env, lit1);
 	err = strcmp(value, Literal_get_utf8_value(lit1));
 	if(err != 0){
-		fprintf(stderr, "Before Roundtrip failed: \"%s\"\n", value);
+		fprintf(stderr, "Before Roundtrip failed. got: %s\n", Literal_get_utf8_value(lit1));
 		free_Literal(lit1);
 		return false;
 	}
+	tmpcv = Literal_to_CLIPSValue(env, lit1);
+	WriteString(env, STDERR, "as Clipsvalue: ");
+	WriteCLIPSValue(env, STDERR, &tmpcv);
+	WriteString(env, STDERR, "\n");
 	lit2 = Literal_from_CLIPSValue(env, tmpcv);
 	err = strcmp(
 			Literal_get_utf8_value(lit1),

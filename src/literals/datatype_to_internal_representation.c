@@ -193,9 +193,10 @@ static CLIPSValue CLIPSValue_from_typed_langliteral(Environment* env, const char
 
 CLIPSValue CLIPSValue_from_langliteral(Environment* env, const char* value, const char* lang){
 	//return generate_clipsvalue_from_langliteral(env, value, lang);
-	char *value_enc,  *content;
+	const char *value_enc = value;
+	char	*content;
 	CLIPSValue ret;
-	value_enc = CIMR1_string_encode_for_uri(value, strlen(value));
+	//value_enc = CIMR1_string_encode_for_uri(value, strlen(value));
 	if (lang != NULL){
 		content = malloc(strlen(value_enc) + strlen(lang) + 3);
 		sprintf(content, "%s@@%s", value_enc, lang);
@@ -203,16 +204,18 @@ CLIPSValue CLIPSValue_from_langliteral(Environment* env, const char* value, cons
 		content = malloc(strlen(value_enc) + 3);
 		sprintf(content, "%s@@", value_enc);
 	}
-	free(value_enc);
+	//free(value_enc);
 	ret.lexemeValue = CreateString(env, content);
 	free(content);
 	return ret;
 }
 
 CLIPSValue CLIPSValue_from_any(Environment* env, const char* value, const char* datatype){
-	char *value_enc,  *content;
+	//char *value_enc;
+	char* content;
+	const char* value_enc = value;
 	CLIPSValue ret;
-	value_enc = CIMR1_string_encode_for_uri(value, strlen(value));
+	//value_enc = CIMR1_string_encode_for_uri(value, strlen(value));
 	if (
 			datatype != NULL
 			//|| ISURI(datatype, datatype_length, _RDF_string_)
@@ -225,7 +228,7 @@ CLIPSValue CLIPSValue_from_any(Environment* env, const char* value, const char* 
 		content = malloc(strlen(value_enc) + 1);
 		sprintf(content, "%s", value_enc);
 	}
-	free(value_enc);
+	//free(value_enc);
 	ret.lexemeValue = CreateString(env, content);
 	free(content);
 	return ret;
