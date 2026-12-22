@@ -5,6 +5,7 @@
 #include "ClipsInfoModelRulemachine1_list.h"
 
 #include "namespace_RDF.h"
+#include "ClipsInfoModelRulemachine1_data_importer.h"
 
 //TODO this list is just so that clipsvalues are save. replace to clipsvalue list
 typedef struct s_ListLiteral {
@@ -31,6 +32,8 @@ static void send_single_member(ExportRDFData *cntxt, CLIPSValue cv);
 static Literal* get_literal_from_object_and_process(ExportRDFData*, CLIPSValue cv);
 static Literal* process_list_and_return_base(ExportRDFData*, CLIPSValue cv);
 
+static void set_prefixes(Environment* env, RDFSerializer* ser);
+
 char* Environment_export_rdf_data(Environment *env, const char* format){
 	ExportRDFData cntxt = {
 		.env = env,
@@ -46,6 +49,7 @@ char* Environment_export_rdf_data(Environment *env, const char* format){
 				"format '%s'\n", format);
 		return NULL;
 	}
+	set_prefixes(env, cntxt.serializer);
 
 	send_frames(&cntxt);
 	if (cntxt.err != 0){
@@ -56,6 +60,16 @@ char* Environment_export_rdf_data(Environment *env, const char* format){
 		return NULL;
 	}
 	return Mime2Rdf4C_finish(cntxt.serializer);
+}
+
+static bool iter_set_prefix(const char* label, const char* iri, void* user);
+static void set_prefixes(Environment* env, RDFSerializer* ser){
+	Environment_iterate_over_prefixes(env, iter_set_prefix, ser);
+}
+static bool iter_set_prefix(const char* label, const char* iri, void* user){
+	int err;
+	err = RDFSerializer_set_prefix((RDFSerializer*) user, label, iri);
+	return true;
 }
 
 static Literal* get_literal_from_object_and_process(ExportRDFData *cntxt, CLIPSValue cv)
