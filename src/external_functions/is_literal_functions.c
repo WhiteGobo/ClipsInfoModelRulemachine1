@@ -308,41 +308,41 @@ static void is_double(Environment *env, UDFContext *udfc, UDFValue *out){
 	RetGetNthAsNumber val = UDF_get_nth_as_NumberX(env, udfc, 1);
 	if(val.err){
 		out->lexemeValue = CreateBoolean(env, false);
-		return;
-	}
-	//TODO
-	fprintf(stderr, "Not Implemented\n");
-	out->lexemeValue = CreateBoolean(env, true);
-}
-static void is_not_double(Environment *env, UDFContext *udfc, UDFValue *out){
-	RetGetNthAsNumber val = UDF_get_nth_as_NumberX(env, udfc, 1);
-	if(val.err){
+	} else {
+		//TODO check this. I havent found any information,
+		//	if eg an int is also a float.
 		out->lexemeValue = CreateBoolean(env, true);
-		return;
 	}
-	//TODO
-	fprintf(stderr, "Not Implemented\n");
-	out->lexemeValue = CreateBoolean(env, false);
 }
+
+
+static void is_not_double(Environment *env, UDFContext *udfc, UDFValue *out){
+	is_double(env, udfc, out);
+	if(out->lexemeValue == TrueSymbol(env)){
+		out->lexemeValue = FalseSymbol(env);
+	} else {
+		out->lexemeValue = TrueSymbol(env);
+	}
+}
+
+
 static void is_float(Environment *env, UDFContext *udfc, UDFValue *out){
 	RetGetNthAsNumber val = UDF_get_nth_as_NumberX(env, udfc, 1);
 	if(val.err){
 		out->lexemeValue = CreateBoolean(env, false);
-		return;
+	} else {
+		//TODO check this. I havent found any information,
+		//	if eg an int is also a float.
+		out->lexemeValue = CreateBoolean(env, true);
 	}
-	//TODO
-	fprintf(stderr, "Not Implemented\n");
-	out->lexemeValue = CreateBoolean(env, true);
 }
 static void is_not_float(Environment *env, UDFContext *udfc, UDFValue *out){
-	RetGetNthAsNumber val = UDF_get_nth_as_NumberX(env, udfc, 1);
-	if(val.err){
-		out->lexemeValue = CreateBoolean(env, true);
-		return;
+	is_float(env, udfc, out);
+	if(out->lexemeValue == TrueSymbol(env)){
+		out->lexemeValue = FalseSymbol(env);
+	} else {
+		out->lexemeValue = TrueSymbol(env);
 	}
-	//TODO
-	fprintf(stderr, "Not Implemented\n");
-	out->lexemeValue = CreateBoolean(env, false);
 }
 static void is_decimal(Environment *env, UDFContext *udfc, UDFValue *out){
 	RetGetNthAsNumber val = UDF_get_nth_as_NumberX(env, udfc, 1);
@@ -350,19 +350,25 @@ static void is_decimal(Environment *env, UDFContext *udfc, UDFValue *out){
 		out->lexemeValue = CreateBoolean(env, false);
 		return;
 	}
-	//TODO
-	fprintf(stderr, "Not Implemented\n");
-	out->lexemeValue = CreateBoolean(env, true);
-}
-static void is_not_decimal(Environment *env, UDFContext *udfc, UDFValue *out){
-	RetGetNthAsNumber val = UDF_get_nth_as_NumberX(env, udfc, 1);
-	if(val.err){
-		out->lexemeValue = CreateBoolean(env, true);
-		return;
+	switch(val.value.type){
+		case NT_DECIMAL:
+		case NT_QUOTIENT:
+			out->lexemeValue = CreateBoolean(env, true);
+			break;
+		case NT_NAN:
+		case NT_FLOAT:
+			out->lexemeValue = CreateBoolean(env, false);
 	}
-	//TODO
-	fprintf(stderr, "Not Implemented\n");
-	out->lexemeValue = CreateBoolean(env, false);
+}
+
+
+static void is_not_decimal(Environment *env, UDFContext *udfc, UDFValue *out){
+	is_decimal(env, udfc, out);
+	if(out->lexemeValue == TrueSymbol(env)){
+		out->lexemeValue = FalseSymbol(env);
+	} else {
+		out->lexemeValue = TrueSymbol(env);
+	}
 }
 static void is_integer(Environment *env, UDFContext *udfc, UDFValue *out){
 	RetGetNthAsNumber val = UDF_get_nth_as_NumberX(env, udfc, 1);
@@ -370,19 +376,19 @@ static void is_integer(Environment *env, UDFContext *udfc, UDFValue *out){
 		out->lexemeValue = CreateBoolean(env, false);
 		return;
 	}
-	//TODO
-	fprintf(stderr, "Not Implemented is_literal_integer\n");
-	out->lexemeValue = CreateBoolean(env, true);
+	if(!Number_is_int(val.value)){
+		out->lexemeValue = CreateBoolean(env, false);
+	} else {
+		out->lexemeValue = CreateBoolean(env, true);
+	}
 }
 static void is_not_integer(Environment *env, UDFContext *udfc, UDFValue *out){
-	RetGetNthAsNumber val = UDF_get_nth_as_NumberX(env, udfc, 1);
-	if(val.err){
-		out->lexemeValue = CreateBoolean(env, true);
-		return;
+	is_integer(env, udfc, out);
+	if(out->lexemeValue == TrueSymbol(env)){
+		out->lexemeValue = FalseSymbol(env);
+	} else {
+		out->lexemeValue = TrueSymbol(env);
 	}
-	//TODO
-	fprintf(stderr, "Not Implemented\n");
-	out->lexemeValue = CreateBoolean(env, false);
 }
 static void is_long(Environment *env, UDFContext *udfc, UDFValue *out){
 	RetGetNthAsNumber val = UDF_get_nth_as_NumberX(env, udfc, 1);
@@ -390,19 +396,20 @@ static void is_long(Environment *env, UDFContext *udfc, UDFValue *out){
 		out->lexemeValue = CreateBoolean(env, false);
 		return;
 	}
-	//TODO
-	fprintf(stderr, "Not Implemented\n");
-	out->lexemeValue = CreateBoolean(env, true);
+	if(!Number_is_int(val.value)){
+		out->lexemeValue = CreateBoolean(env, false);
+	} else {
+		//AdvancedCDatatypes only accept longs
+		out->lexemeValue = CreateBoolean(env, true);
+	}
 }
 static void is_not_long(Environment *env, UDFContext *udfc, UDFValue *out){
-	RetGetNthAsNumber val = UDF_get_nth_as_NumberX(env, udfc, 1);
-	if(val.err){
-		out->lexemeValue = CreateBoolean(env, true);
-		return;
+	is_long(env, udfc, out);
+	if(out->lexemeValue == TrueSymbol(env)){
+		out->lexemeValue = FalseSymbol(env);
+	} else {
+		out->lexemeValue = TrueSymbol(env);
 	}
-	//TODO
-	fprintf(stderr, "Not Implemented\n");
-	out->lexemeValue = CreateBoolean(env, false);
 }
 static void is_int(Environment *env, UDFContext *udfc, UDFValue *out){
 	RetGetNthAsNumber val = UDF_get_nth_as_NumberX(env, udfc, 1);
@@ -410,19 +417,23 @@ static void is_int(Environment *env, UDFContext *udfc, UDFValue *out){
 		out->lexemeValue = CreateBoolean(env, false);
 		return;
 	}
-	//TODO
-	fprintf(stderr, "Not Implemented\n");
-	out->lexemeValue = CreateBoolean(env, true);
+	if(!Number_is_int(val.value)){
+		out->lexemeValue = CreateBoolean(env, false);
+	} else if(!Number_greater_or_equal(val.value, Number_from_int(-2147483648))){
+		out->lexemeValue = CreateBoolean(env, false);
+	} else if(!Number_less_or_equal(val.value, Number_from_int(2147483647))){
+		out->lexemeValue = CreateBoolean(env, false);
+	} else {
+		out->lexemeValue = CreateBoolean(env, true);
+	}
 }
 static void is_not_int(Environment *env, UDFContext *udfc, UDFValue *out){
-	RetGetNthAsNumber val = UDF_get_nth_as_NumberX(env, udfc, 1);
-	if(val.err){
-		out->lexemeValue = CreateBoolean(env, true);
-		return;
+	is_int(env, udfc, out);
+	if(out->lexemeValue == TrueSymbol(env)){
+		out->lexemeValue = FalseSymbol(env);
+	} else {
+		out->lexemeValue = TrueSymbol(env);
 	}
-	//TODO
-	fprintf(stderr, "Not Implemented\n");
-	out->lexemeValue = CreateBoolean(env, false);
 }
 static void is_short(Environment *env, UDFContext *udfc, UDFValue *out){
 	RetGetNthAsNumber val = UDF_get_nth_as_NumberX(env, udfc, 1);
@@ -430,19 +441,23 @@ static void is_short(Environment *env, UDFContext *udfc, UDFValue *out){
 		out->lexemeValue = CreateBoolean(env, false);
 		return;
 	}
-	//TODO
-	fprintf(stderr, "Not Implemented\n");
-	out->lexemeValue = CreateBoolean(env, true);
+	if(!Number_is_int(val.value)){
+		out->lexemeValue = CreateBoolean(env, false);
+	} else if(!Number_greater_or_equal(val.value, Number_from_int(-32768))){
+		out->lexemeValue = CreateBoolean(env, false);
+	} else if(!Number_less_or_equal(val.value, Number_from_int(32767))){
+		out->lexemeValue = CreateBoolean(env, false);
+	} else {
+		out->lexemeValue = CreateBoolean(env, true);
+	}
 }
 static void is_not_short(Environment *env, UDFContext *udfc, UDFValue *out){
-	RetGetNthAsNumber val = UDF_get_nth_as_NumberX(env, udfc, 1);
-	if(val.err){
-		out->lexemeValue = CreateBoolean(env, true);
-		return;
+	is_short(env, udfc, out);
+	if(out->lexemeValue == TrueSymbol(env)){
+		out->lexemeValue = FalseSymbol(env);
+	} else {
+		out->lexemeValue = TrueSymbol(env);
 	}
-	//TODO
-	fprintf(stderr, "Not Implemented\n");
-	out->lexemeValue = CreateBoolean(env, false);
 }
 static void is_byte(Environment *env, UDFContext *udfc, UDFValue *out){
 	RetGetNthAsNumber val = UDF_get_nth_as_NumberX(env, udfc, 1);
@@ -450,19 +465,23 @@ static void is_byte(Environment *env, UDFContext *udfc, UDFValue *out){
 		out->lexemeValue = CreateBoolean(env, false);
 		return;
 	}
-	//TODO
-	fprintf(stderr, "Not Implemented\n");
-	out->lexemeValue = CreateBoolean(env, true);
+	if(!Number_is_int(val.value)){
+		out->lexemeValue = CreateBoolean(env, false);
+	} else if(!Number_greater_or_equal(val.value, Number_from_int(-128))){
+		out->lexemeValue = CreateBoolean(env, false);
+	} else if(!Number_less_or_equal(val.value, Number_from_int(127))){
+		out->lexemeValue = CreateBoolean(env, false);
+	} else {
+		out->lexemeValue = CreateBoolean(env, true);
+	}
 }
 static void is_not_byte(Environment *env, UDFContext *udfc, UDFValue *out){
-	RetGetNthAsNumber val = UDF_get_nth_as_NumberX(env, udfc, 1);
-	if(val.err){
-		out->lexemeValue = CreateBoolean(env, true);
-		return;
+	is_byte(env, udfc, out);
+	if(out->lexemeValue == TrueSymbol(env)){
+		out->lexemeValue = FalseSymbol(env);
+	} else {
+		out->lexemeValue = TrueSymbol(env);
 	}
-	//TODO
-	fprintf(stderr, "Not Implemented\n");
-	out->lexemeValue = CreateBoolean(env, false);
 }
 static void is_nonNegativeInteger(Environment *env, UDFContext *udfc, UDFValue *out){
 	RetGetNthAsNumber val = UDF_get_nth_as_NumberX(env, udfc, 1);
@@ -470,19 +489,21 @@ static void is_nonNegativeInteger(Environment *env, UDFContext *udfc, UDFValue *
 		out->lexemeValue = CreateBoolean(env, false);
 		return;
 	}
-	//TODO
-	fprintf(stderr, "Not Implemented\n");
-	out->lexemeValue = CreateBoolean(env, true);
+	if(!Number_is_int(val.value)){
+		out->lexemeValue = CreateBoolean(env, false);
+	} else if(!Number_greater_or_equal(val.value, Number_from_int(0))){
+		out->lexemeValue = CreateBoolean(env, false);
+	} else {
+		out->lexemeValue = CreateBoolean(env, true);
+	}
 }
 static void is_not_nonNegativeInteger(Environment *env, UDFContext *udfc, UDFValue *out){
-	RetGetNthAsNumber val = UDF_get_nth_as_NumberX(env, udfc, 1);
-	if(val.err){
-		out->lexemeValue = CreateBoolean(env, true);
-		return;
+	is_nonNegativeInteger(env, udfc, out);
+	if(out->lexemeValue == TrueSymbol(env)){
+		out->lexemeValue = FalseSymbol(env);
+	} else {
+		out->lexemeValue = TrueSymbol(env);
 	}
-	//TODO
-	fprintf(stderr, "Not Implemented\n");
-	out->lexemeValue = CreateBoolean(env, false);
 }
 static void is_positiveInteger(Environment *env, UDFContext *udfc, UDFValue *out){
 	RetGetNthAsNumber val = UDF_get_nth_as_NumberX(env, udfc, 1);
@@ -490,19 +511,21 @@ static void is_positiveInteger(Environment *env, UDFContext *udfc, UDFValue *out
 		out->lexemeValue = CreateBoolean(env, false);
 		return;
 	}
-	//TODO
-	fprintf(stderr, "Not Implemented\n");
-	out->lexemeValue = CreateBoolean(env, true);
+	if(!Number_is_int(val.value)){
+		out->lexemeValue = CreateBoolean(env, false);
+	} else if(!Number_greater(val.value, Number_from_int(0))){
+		out->lexemeValue = CreateBoolean(env, false);
+	} else {
+		out->lexemeValue = CreateBoolean(env, true);
+	}
 }
 static void is_not_positiveInteger(Environment *env, UDFContext *udfc, UDFValue *out){
-	RetGetNthAsNumber val = UDF_get_nth_as_NumberX(env, udfc, 1);
-	if(val.err){
-		out->lexemeValue = CreateBoolean(env, true);
-		return;
+	is_positiveInteger(env, udfc, out);
+	if(out->lexemeValue == TrueSymbol(env)){
+		out->lexemeValue = FalseSymbol(env);
+	} else {
+		out->lexemeValue = TrueSymbol(env);
 	}
-	//TODO
-	fprintf(stderr, "Not Implemented\n");
-	out->lexemeValue = CreateBoolean(env, false);
 }
 static void is_unsignedLong(Environment *env, UDFContext *udfc, UDFValue *out){
 	RetGetNthAsNumber val = UDF_get_nth_as_NumberX(env, udfc, 1);
@@ -510,59 +533,76 @@ static void is_unsignedLong(Environment *env, UDFContext *udfc, UDFValue *out){
 		out->lexemeValue = CreateBoolean(env, false);
 		return;
 	}
-	//TODO
-	fprintf(stderr, "Not Implemented\n");
-	out->lexemeValue = CreateBoolean(env, true);
+	if(!Number_is_int(val.value)){
+		out->lexemeValue = CreateBoolean(env, false);
+	} else if(!Number_greater_or_equal(val.value, Number_from_int(0))){
+		out->lexemeValue = CreateBoolean(env, false);
+	} else {
+		//TODO missing check for maximum because not implemented
+		//	for advancedcdatatypes
+		out->lexemeValue = CreateBoolean(env, true);
+	}
 }
 static void is_not_unsignedLong(Environment *env, UDFContext *udfc, UDFValue *out){
-	RetGetNthAsNumber val = UDF_get_nth_as_NumberX(env, udfc, 1);
-	if(val.err){
-		out->lexemeValue = CreateBoolean(env, true);
-		return;
+	is_unsignedLong(env, udfc, out);
+	if(out->lexemeValue == TrueSymbol(env)){
+		out->lexemeValue = FalseSymbol(env);
+	} else {
+		out->lexemeValue = TrueSymbol(env);
 	}
-	//TODO
-	fprintf(stderr, "Not Implemented\n");
-	out->lexemeValue = CreateBoolean(env, false);
 }
+
 static void is_unsignedInt(Environment *env, UDFContext *udfc, UDFValue *out){
 	RetGetNthAsNumber val = UDF_get_nth_as_NumberX(env, udfc, 1);
 	if(val.err){
 		out->lexemeValue = CreateBoolean(env, false);
 		return;
 	}
-	//TODO
-	fprintf(stderr, "Not Implemented\n");
-	out->lexemeValue = CreateBoolean(env, true);
+	if(!Number_is_int(val.value)){
+		out->lexemeValue = CreateBoolean(env, false);
+	} else if(!Number_greater_or_equal(val.value, Number_from_int(0))){
+		out->lexemeValue = CreateBoolean(env, false);
+	} else if(!Number_less_or_equal(val.value, Number_from_int(4294967295))){
+		out->lexemeValue = CreateBoolean(env, false);
+	} else {
+		out->lexemeValue = CreateBoolean(env, true);
+	}
 }
 static void is_not_unsignedInt(Environment *env, UDFContext *udfc, UDFValue *out){
-	RetGetNthAsNumber val = UDF_get_nth_as_NumberX(env, udfc, 1);
-	if(val.err){
-		out->lexemeValue = CreateBoolean(env, true);
-		return;
+	is_unsignedInt(env, udfc, out);
+	if(out->lexemeValue == TrueSymbol(env)){
+		out->lexemeValue = FalseSymbol(env);
+	} else {
+		out->lexemeValue = TrueSymbol(env);
 	}
-	//TODO
-	fprintf(stderr, "Not Implemented\n");
-	out->lexemeValue = CreateBoolean(env, false);
 }
+
+
 static void is_unsignedShort(Environment *env, UDFContext *udfc, UDFValue *out){
 	RetGetNthAsNumber val = UDF_get_nth_as_NumberX(env, udfc, 1);
 	if(val.err){
 		out->lexemeValue = CreateBoolean(env, false);
 		return;
 	}
-	//TODO
-	fprintf(stderr, "Not Implemented\n");
-	out->lexemeValue = CreateBoolean(env, true);
-}
-static void is_not_unsignedShort(Environment *env, UDFContext *udfc, UDFValue *out){
-	RetGetNthAsNumber val = UDF_get_nth_as_NumberX(env, udfc, 1);
-	if(val.err){
+	if(!Number_is_int(val.value)){
+		out->lexemeValue = CreateBoolean(env, false);
+	} else if(!Number_greater_or_equal(val.value, Number_from_int(0))){
+		out->lexemeValue = CreateBoolean(env, false);
+	} else if(!Number_less_or_equal(val.value, Number_from_int(65535))){
+		out->lexemeValue = CreateBoolean(env, false);
+	} else {
 		out->lexemeValue = CreateBoolean(env, true);
-		return;
 	}
-	//TODO
-	fprintf(stderr, "Not Implemented\n");
-	out->lexemeValue = CreateBoolean(env, false);
+}
+
+
+static void is_not_unsignedShort(Environment *env, UDFContext *udfc, UDFValue *out){
+	is_unsignedShort(env, udfc, out);
+	if(out->lexemeValue == TrueSymbol(env)){
+		out->lexemeValue = FalseSymbol(env);
+	} else {
+		out->lexemeValue = TrueSymbol(env);
+	}
 }
 static void is_unsignedByte(Environment *env, UDFContext *udfc, UDFValue *out){
 	RetGetNthAsNumber val = UDF_get_nth_as_NumberX(env, udfc, 1);
@@ -575,34 +615,38 @@ static void is_unsignedByte(Environment *env, UDFContext *udfc, UDFValue *out){
 	out->lexemeValue = CreateBoolean(env, true);
 }
 static void is_not_unsignedByte(Environment *env, UDFContext *udfc, UDFValue *out){
-	RetGetNthAsNumber val = UDF_get_nth_as_NumberX(env, udfc, 1);
-	if(val.err){
-		out->lexemeValue = CreateBoolean(env, true);
-		return;
+	is_unsignedByte(env, udfc, out);
+	if(out->lexemeValue == TrueSymbol(env)){
+		out->lexemeValue = FalseSymbol(env);
+	} else {
+		out->lexemeValue = TrueSymbol(env);
 	}
-	//TODO
-	fprintf(stderr, "Not Implemented\n");
-	out->lexemeValue = CreateBoolean(env, false);
 }
+
+
 static void is_nonPositiveInteger(Environment *env, UDFContext *udfc, UDFValue *out){
 	RetGetNthAsNumber val = UDF_get_nth_as_NumberX(env, udfc, 1);
 	if(val.err){
 		out->lexemeValue = CreateBoolean(env, false);
 		return;
 	}
-	//TODO
-	fprintf(stderr, "Not Implemented\n");
-	out->lexemeValue = CreateBoolean(env, true);
-}
-static void is_not_nonPositiveInteger(Environment *env, UDFContext *udfc, UDFValue *out){
-	RetGetNthAsNumber val = UDF_get_nth_as_NumberX(env, udfc, 1);
-	if(val.err){
+	if(!Number_is_int(val.value)){
+		out->lexemeValue = CreateBoolean(env, false);
+	} else if(Number_less_or_equal(val.value, Number_from_int(0))){
 		out->lexemeValue = CreateBoolean(env, true);
-		return;
+	} else {
+		out->lexemeValue = CreateBoolean(env, false);
 	}
-	//TODO
-	fprintf(stderr, "Not Implemented\n");
-	out->lexemeValue = CreateBoolean(env, false);
+}
+
+
+static void is_not_nonPositiveInteger(Environment *env, UDFContext *udfc, UDFValue *out){
+	is_nonPositiveInteger(env, udfc, out);
+	if(out->lexemeValue == TrueSymbol(env)){
+		out->lexemeValue = FalseSymbol(env);
+	} else {
+		out->lexemeValue = TrueSymbol(env);
+	}
 }
 static void is_negativeInteger(Environment *env, UDFContext *udfc, UDFValue *out){
 	RetGetNthAsNumber val = UDF_get_nth_as_NumberX(env, udfc, 1);
@@ -610,19 +654,21 @@ static void is_negativeInteger(Environment *env, UDFContext *udfc, UDFValue *out
 		out->lexemeValue = CreateBoolean(env, false);
 		return;
 	}
-	//TODO
-	fprintf(stderr, "Not Implemented\n");
-	out->lexemeValue = CreateBoolean(env, true);
+	if(!Number_is_int(val.value)){
+		out->lexemeValue = CreateBoolean(env, false);
+	} else if(Number_less(val.value, Number_from_int(0))){
+		out->lexemeValue = CreateBoolean(env, true);
+	} else {
+		out->lexemeValue = CreateBoolean(env, false);
+	}
 }
 static void is_not_negativeInteger(Environment *env, UDFContext *udfc, UDFValue *out){
-	RetGetNthAsNumber val = UDF_get_nth_as_NumberX(env, udfc, 1);
-	if(val.err){
-		out->lexemeValue = CreateBoolean(env, true);
-		return;
+	is_negativeInteger(env, udfc, out);
+	if(out->lexemeValue == TrueSymbol(env)){
+		out->lexemeValue = FalseSymbol(env);
+	} else {
+		out->lexemeValue = TrueSymbol(env);
 	}
-	//TODO
-	fprintf(stderr, "Not Implemented\n");
-	out->lexemeValue = CreateBoolean(env, false);
 }
 
 static void is_dateTime(Environment *env, UDFContext *udfc, UDFValue *out){
@@ -670,11 +716,7 @@ static void is_date(Environment *env, UDFContext *udfc, UDFValue *out){
 
 static void is_not_date(Environment *env, UDFContext *udfc, UDFValue *out){
 	Date value = UDF_get_nth_as_Date(env, udfc, 1);
-	fprintf(stderr, "is_not_date\n");
-	fprintf_Date(stderr, value);
-	fprintf(stderr, "is_not_date %d %d\n", value.year, DATE_NOTVALID.year);
 	if(!Date_is_valid(value)){
-		fprintf(stderr, "was not valid\n");
 		out->lexemeValue = CreateBoolean(env, true);
 		return;
 	}
