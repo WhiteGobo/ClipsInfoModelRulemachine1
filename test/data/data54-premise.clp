@@ -17,7 +17,13 @@
 	)
 )
 
+(deffacts facts0
+	(Atom (op 1) (args
+		(<http://www.w3.org/2007/rif-builtin-predicate#is-literal-PlainLiteral> (<http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral> 1))))
+)
+
 (defrule rule0
+	(Atom (op 1) (args TRUE))
 	(test (eq (gen-string-lang "Hello World!" "en") (<http://www.w3.org/2007/rif-builtin-function#PlainLiteral-from-string-lang> (gen-literal "Hello World!") "en")))
 	(test (eq (gen-literal "Hello World!") (<http://www.w3.org/2007/rif-builtin-function#string-from-PlainLiteral> (gen-string-lang "Hello World!" "en"))))
 	(test (eq

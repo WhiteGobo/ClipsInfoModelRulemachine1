@@ -2,9 +2,13 @@
 #include "helper.h"
 
 #include "namespace_XS.h"
+#include "namespace_RDF.h"
 
 static void generate_literal_from_string(Environment *env, UDFContext *udfc, UDFValue *out);
 const UDFDescription_Ext builtinFunctionList_LiteralGenerator[] = {
+	{"<"_RDF_PlainLiteral_">", "*", 1, 1, "*",
+		generate_literal_from_string, "generate_literal_from_string",
+		_RDF_PlainLiteral_},
 	{"<"_XS_anyURI_">", "*", 1, 1, "*",
 		generate_literal_from_string, "generate_literal_from_string",
 		_XS_anyURI_},
