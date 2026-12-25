@@ -21,6 +21,8 @@ static void upper_case(Environment *env, UDFContext *udfc, UDFValue *out);
 static void lower_case(Environment *env, UDFContext *udfc, UDFValue *out);
 static void encode_for_uri(Environment *env, UDFContext *udfc, UDFValue *out);
 static void iri_to_uri(Environment *env, UDFContext *udfc, UDFValue *out);
+static void iri_string(Environment *env, UDFContext *udfc, UDFValue *out);
+
 static void escape_html_uri(Environment *env, UDFContext *udfc, UDFValue *out);
 static void substring_before(Environment *env, UDFContext *udfc, UDFValue *out);
 static void substring_after(Environment *env, UDFContext *udfc, UDFValue *out);
@@ -50,6 +52,8 @@ const UDFDescription builtinFunctionList_String[] = {
 		encode_for_uri, "encode_for_uri"},
 	{"<"_FUNC_iri_to_uri_">", "*", 1, 1, "*",
 		iri_to_uri, "iri_to_uri"},
+	{"<"_PRED_iri_string_">", "b", 2, 2, "*",
+		iri_string, "iri_string"},
 	{"<"_FUNC_escape_html_uri_">", "*", 1, 1, "*",
 		escape_html_uri, "escape_html_uri"},
 	{"<"_FUNC_substring_before_">", "*", 2, 2, "*",
@@ -365,6 +369,24 @@ static void iri_to_uri(Environment *env, UDFContext *udfc, UDFValue *out){
 
 	free_Literal(first_lit);
 	free_Literal(ret_lit);
+}
+
+
+static void iri_string(Environment *env, UDFContext *udfc, UDFValue *out){
+	const char *iri, *value;
+	Literal* iri_lit = UDF_get_nth_as_literal(env, udfc, 1);
+	Literal* value_lit = UDF_get_nth_as_literal(env, udfc, 2);
+	iri = Literal_get_value(iri_lit);
+	value = Literal_get_utf8_value(value_lit);
+	if (value == NULL || iri == NULL){
+		out->lexemeValue = FalseSymbol(env);
+	} else if (0 != strcmp(value, iri)){
+		out->lexemeValue = FalseSymbol(env);
+	} else {
+		out->lexemeValue = TrueSymbol(env);
+	}
+	free_Literal(iri_lit);
+	free_Literal(value_lit);
 }
 
 

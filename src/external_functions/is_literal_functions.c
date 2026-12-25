@@ -983,6 +983,7 @@ static void is_not_NCName(Environment *env, UDFContext *udfc, UDFValue *out){
 	}
 }
 
+
 static void is_NMTOKEN(Environment *env, UDFContext *udfc, UDFValue *out){
 	Literal* value = UDF_get_nth_as_literal(env, udfc, 1);
 	if (value == NULL){
@@ -994,6 +995,8 @@ static void is_NMTOKEN(Environment *env, UDFContext *udfc, UDFValue *out){
 		//ret = Literal_check_value_against_regex(value, REGHEXBINARY);
 	}
 }
+
+
 static void is_not_NMTOKEN(Environment *env, UDFContext *udfc, UDFValue *out){
 	is_NMTOKEN(env, udfc, out);
 	if(out->lexemeValue == TrueSymbol(env)){

@@ -16,6 +16,8 @@
 	(Atom (op 14) (args (<http://www.w3.org/2007/rif-builtin-predicate#is-literal-not-NCName> 1)))
 	(Atom (op 15) (args (<http://www.w3.org/2007/rif-builtin-predicate#is-literal-not-NMTOKEN> 1)))
 	(Atom (op 16) (args (<http://www.w3.org/2007/rif-builtin-predicate#is-literal-string> (<http://www.w3.org/2001/XMLSchema#string> 1))))
+	(Atom (op 17) (args (<http://www.w3.org/2007/rif-builtin-predicate#iri-string> <http://example.com/A> "http://example.com/A")))
+	;(Atom (op 17) (args (<http://www.w3.org/2007/rif-builtin-function#numeric-add> 1 1 )))
 )
 
 (defrule rule0
