@@ -65,13 +65,15 @@ static void is_dayTimeDuration(Environment *env, UDFContext *udfc, UDFValue *out
 static void is_not_dayTimeDuration(Environment *env, UDFContext *udfc, UDFValue *out);
 static void is_yearMonthDuration(Environment *env, UDFContext *udfc, UDFValue *out);
 static void is_not_yearMonthDuration(Environment *env, UDFContext *udfc, UDFValue *out);
-
-
-//static void is_(Environment *env, UDFContext *udfc, UDFValue *out);
-//static void is_not_(Environment *env, UDFContext *udfc, UDFValue *out);
+static void is_plainLiteral(Environment *env, UDFContext *udfc, UDFValue *out);
+static void is_not_plainLiteral(Environment *env, UDFContext *udfc, UDFValue *out);
 static void is_list(Environment *env, UDFContext *udfc, UDFValue *out);
 
 const UDFDescription builtinFunctionList_IsLiteral[] = {
+	{"<"_PRED_is_literal_PlainLiteral_">", "b", 1, 1, "*",
+		is_plainLiteral, "is_plainLiteral"},
+	{"<"_PRED_is_literal_not_PlainLiteral_">", "b", 1, 1, "*",
+		is_not_plainLiteral, "is_not_plainLiteral"},
 	{"<"_PRED_is_literal_hexBinary_">", "b", 1, 1, "*",
 		is_hexBinary, "is_hexBinary"},
 	{"<"_PRED_is_literal_not_hexBinary_">", "b", 1, 1, "*",
@@ -184,6 +186,28 @@ const UDFDescription builtinFunctionList_IsLiteral[] = {
 		is_list, "is_list"},
 	{NULL, NULL, 0,0, NULL, NULL, NULL},
 };
+
+
+static void is_plainLiteral(Environment *env, UDFContext *udfc, UDFValue *out){
+	Literal* value = UDF_get_nth_as_literal(env, udfc, 1);
+	if(value == NULL){
+		out->lexemeValue = FalseSymbol(env);
+	} else if(LANGLITERAL != Literal_get_type(value)){
+		out->lexemeValue = FalseSymbol(env);
+	} else {
+		out->lexemeValue = TrueSymbol(env);
+	}
+	free_Literal(value);
+}
+
+static void is_not_plainLiteral(Environment *env, UDFContext *udfc, UDFValue *out){
+	is_plainLiteral(env, udfc, out);
+	if(out->lexemeValue == TrueSymbol(env)){
+		out->lexemeValue = FalseSymbol(env);
+	} else {
+		out->lexemeValue = TrueSymbol(env);
+	}
+}
 
 
 #define REGHEXBINARY "^([0-9a-fA-F][0-9a-fA-F])*$"

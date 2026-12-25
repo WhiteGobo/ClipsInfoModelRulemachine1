@@ -79,20 +79,20 @@ static void generate_literal(Environment *env, UDFContext *udfc, UDFValue *out){
 	UDFValue tmpudf;
 	CLIPSValue tmpclips;
 	CLIPSLexeme *first, *second;
+	Literal *value_lit;
 	const char *value, *datatype;
 	Literal *ret;
 	out->voidValue = VoidConstant(env);
-	if (!UDFFirstArgument(udfc, ANY_TYPE_BITS, &tmpudf)){
-		fprintf(stderr, "ERROR generate_literal(arg1)\n");
-		UDFThrowError(udfc);
+	value_lit = UDF_get_nth_as_literal(env, udfc, 1);
+	value = Literal_get_utf8_value(value_lit);
+	if(value == NULL){
 		return;
 	}
-	first = tmpudf.lexemeValue;
-	value = first->contents;
 	if(1 < UDFArgumentCount(udfc)){
 		if (!UDFNextArgument(udfc, LEXEME_BITS, &tmpudf)){
 			fprintf(stderr, "ERROR generate_literal(arg2)\n");
 			UDFThrowError(udfc);
+			free_Literal(value_lit);
 			return;
 		}
 		second = tmpudf.lexemeValue;
@@ -105,9 +105,8 @@ static void generate_literal(Environment *env, UDFContext *udfc, UDFValue *out){
 		tmpclips = Literal_to_CLIPSValue(env, ret);
 		out->value = tmpclips.value;
 		free_Literal(ret);
-	} else {
-		UDFThrowError(udfc);
 	}
+	free_Literal(value_lit);
 }
 
 

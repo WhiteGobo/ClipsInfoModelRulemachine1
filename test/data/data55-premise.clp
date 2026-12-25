@@ -55,7 +55,8 @@
 	(Atom (op 19) (args (<http://www.w3.org/2007/rif-builtin-predicate#starts-with> "foobar" "foo")))
 	(Atom (op 20) (args (<http://www.w3.org/2007/rif-builtin-predicate#ends-with> "foobar" "bar")))
 	(Atom (op 21) (args
-		(<http://www.w3.org/2007/rif-builtin-predicate#matches> "abracadabra" (gen-literal "^a.*a$"))
+		(<http://www.w3.org/2007/rif-builtin-predicate#matches> "abracadabra" (gen-literal "\\u005Ea.*a$"))
+		;(<http://www.w3.org/2007/rif-builtin-predicate#matches> "abracadabra" (gen-literal "^a.*a$"))
 	))
 	(Atom (op 22) (args
 		(<http://www.w3.org/2007/rif-builtin-predicate#is-literal-anyURI>

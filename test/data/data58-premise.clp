@@ -1,3 +1,14 @@
+(defrule setprefixes 
+	=>
+	(<http://white.gobo/ClipsInfoModelRulemachine1#register-prefix>
+		"rif" "http://www.w3.org/2007/rif#")
+	(<http://white.gobo/ClipsInfoModelRulemachine1#register-prefix>
+		"rdf" "http://www.w3.org/1999/02/22-rdf-syntax-ns#")
+	(<http://white.gobo/ClipsInfoModelRulemachine1#register-prefix>
+		"xs" "http://www.w3.org/2001/XMLSchema#")
+)
+
+
 (deffacts facts0
     	(Atom (op 1) (args
 		( <http://www.w3.org/2007/rif-builtin-predicate#is-literal-double>  (gen-literal "1.2E34" "http://www.w3.org/2001/XMLSchema#double" ) )))
@@ -99,6 +110,8 @@
     		( <http://www.w3.org/2007/rif-builtin-predicate#is-literal-nonPositiveInteger> ( <http://www.w3.org/2001/XMLSchema#nonPositiveInteger> "-1" ) ) ))
     	(Atom (op 50) (args
     		( <http://www.w3.org/2007/rif-builtin-predicate#is-literal-negativeInteger> ( <http://www.w3.org/2001/XMLSchema#negativeInteger> "-1" ) )))
+	(Atom (op 51) (args
+    		(<http://www.w3.org/2007/rif-builtin-predicate#is-literal-PlainLiteral> (gen-literal "Hello world\\u0040en" "http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral" ) )))
 )
 
 (defrule rule0
@@ -152,6 +165,7 @@
 	(Atom (op 48) (args TRUE))
 	(Atom (op 49) (args TRUE))
 	(Atom (op 50) (args TRUE))
+	(Atom (op 51) (args TRUE))
 	=>
 	(<http://white.gobo/ClipsInfoModelRulemachine1#import> "http://example.com/data-ok-import")
 )

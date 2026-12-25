@@ -188,7 +188,27 @@ static CLIPSValue CLIPSValue_from_time(Environment* env, const char* value, cons
 }
 
 static CLIPSValue CLIPSValue_from_typed_langliteral(Environment* env, const char* value, const char*){
-	return CLIPSValue_from_langliteral(env, value, NULL);
+	CLIPSValue ret;
+	char* cpy, *tmp;
+	const char* lang;
+	cpy = malloc(strlen(value) + 1);
+	strcpy(cpy, value);
+	//tmp = strrchr(cpy, '@');
+	//find last @ in encoded n3
+	for(char *x = strstr(cpy, "\\u0040"); x!=NULL;
+			x = strstr(x+6, "\\u0040"))
+	{
+		tmp = x;
+		lang = tmp+6;
+	}
+	if(tmp == NULL){
+		ret = CLIPSValue_from_langliteral(env, cpy, NULL);
+	} else {
+		*tmp = '\0';
+		ret = CLIPSValue_from_langliteral(env, cpy, lang);
+	}
+	free(cpy);
+	return ret;
 }
 
 CLIPSValue CLIPSValue_from_langliteral(Environment* env, const char* value, const char* lang){

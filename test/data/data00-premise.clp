@@ -15,6 +15,8 @@
 (deffacts fact0
 	(Atom (op 1) (args (gen-literal "Hello World!")))
 	(Atom (op 2) (args (gen-literal "Hello World!" "http://www.w3.org/2001/XMLSchema#string")))
+	(Atom (op 5) (args
+		(gen-literal "Hello World!\\u0040en" "http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral")))
 )
 
 (defrule rule0
@@ -23,6 +25,7 @@
 	(test (eq "Hello World!^^http://example.com/customdatatype" (gen-literal "Hello World!" "http://example.com/customdatatype")))
 	(test (eq "Hello World!@@" (gen-string-lang "Hello World!")))
 	(test (eq "Hello World!@@en" (gen-string-lang "Hello World!" "en")))
+	(Atom (op 5) (args "Hello World!@@en"))
 	(test (eq 1 (gen-literal "1" "http://www.w3.org/2001/XMLSchema#decimal")))
 	(test (eq 1 (gen-literal "1" "http://www.w3.org/2001/XMLSchema#integer")))
 
