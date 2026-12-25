@@ -69,11 +69,54 @@ static void is_plainLiteral(Environment *env, UDFContext *udfc, UDFValue *out);
 static void is_not_plainLiteral(Environment *env, UDFContext *udfc, UDFValue *out);
 static void is_list(Environment *env, UDFContext *udfc, UDFValue *out);
 
+static void is_string(Environment *env, UDFContext *udfc, UDFValue *out);
+static void is_not_string(Environment *env, UDFContext *udfc, UDFValue *out);
+static void is_normalizedString(Environment *env, UDFContext *udfc, UDFValue *out);
+static void is_not_normalizedString(Environment *env, UDFContext *udfc, UDFValue *out);
+static void is_token(Environment *env, UDFContext *udfc, UDFValue *out);
+static void is_not_token(Environment *env, UDFContext *udfc, UDFValue *out);
+static void is_language(Environment *env, UDFContext *udfc, UDFValue *out);
+static void is_not_language(Environment *env, UDFContext *udfc, UDFValue *out);
+static void is_Name(Environment *env, UDFContext *udfc, UDFValue *out);
+static void is_not_Name(Environment *env, UDFContext *udfc, UDFValue *out);
+static void is_NCName(Environment *env, UDFContext *udfc, UDFValue *out);
+static void is_not_NCName(Environment *env, UDFContext *udfc, UDFValue *out);
+static void is_NMTOKEN(Environment *env, UDFContext *udfc, UDFValue *out);
+static void is_not_NMTOKEN(Environment *env, UDFContext *udfc, UDFValue *out);
+
 const UDFDescription builtinFunctionList_IsLiteral[] = {
 	{"<"_PRED_is_literal_PlainLiteral_">", "b", 1, 1, "*",
 		is_plainLiteral, "is_plainLiteral"},
 	{"<"_PRED_is_literal_not_PlainLiteral_">", "b", 1, 1, "*",
 		is_not_plainLiteral, "is_not_plainLiteral"},
+	{"<"_PRED_is_literal_string_">", "b", 1, 1, "*",
+		is_string, "is_string"},
+	{"<"_PRED_is_literal_not_string_">", "b", 1, 1, "*",
+		is_not_string, "is_not_string"},
+	{"<"_PRED_is_literal_normalizedString_">", "b", 1, 1, "*",
+		is_normalizedString, "is_normalizedString"},
+	{"<"_PRED_is_literal_not_normalizedString_">", "b", 1, 1, "*",
+		is_not_normalizedString, "is_not_normalizedString"},
+	{"<"_PRED_is_literal_token_">", "b", 1, 1, "*",
+		is_token, "is_token"},
+	{"<"_PRED_is_literal_not_token_">", "b", 1, 1, "*",
+		is_not_token, "is_not_token"},
+	{"<"_PRED_is_literal_language_">", "b", 1, 1, "*",
+		is_language, "is_language"},
+	{"<"_PRED_is_literal_not_language_">", "b", 1, 1, "*",
+		is_not_language, "is_not_language"},
+	{"<"_PRED_is_literal_Name_">", "b", 1, 1, "*",
+		is_Name, "is_Name"},
+	{"<"_PRED_is_literal_not_Name_">", "b", 1, 1, "*",
+		is_not_Name, "is_not_Name"},
+	{"<"_PRED_is_literal_NCName_">", "b", 1, 1, "*",
+		is_NCName, "is_NCName"},
+	{"<"_PRED_is_literal_not_NCName_">", "b", 1, 1, "*",
+		is_not_NCName, "is_not_NCName"},
+	{"<"_PRED_is_literal_NMTOKEN_">", "b", 1, 1, "*",
+		is_NMTOKEN, "is_NMTOKEN"},
+	{"<"_PRED_is_literal_not_NMTOKEN_">", "b", 1, 1, "*",
+		is_not_NMTOKEN, "is_not_NMTOKEN"},
 	{"<"_PRED_is_literal_hexBinary_">", "b", 1, 1, "*",
 		is_hexBinary, "is_hexBinary"},
 	{"<"_PRED_is_literal_not_hexBinary_">", "b", 1, 1, "*",
@@ -820,4 +863,142 @@ static void is_list(Environment *env, UDFContext *udfc, UDFValue *out)
 	tmpclips.header = tmpudf.header;
 	ret = CLIPSValue_is_list(env, tmpclips);
 	out->lexemeValue = CreateBoolean(env, ret);
+}
+
+static void is_string(Environment *env, UDFContext *udfc, UDFValue *out){
+	Literal* value = UDF_get_nth_as_literal(env, udfc, 1);
+	if (value == NULL){
+		out->lexemeValue = FalseSymbol(env);
+	} else if (!Literal_check_datatype(value, NULL)){
+		out->lexemeValue = FalseSymbol(env);
+	} else {
+		out->lexemeValue = TrueSymbol(env);
+		//ret = Literal_check_value_against_regex(value, REGHEXBINARY);
+	}
+}
+static void is_not_string(Environment *env, UDFContext *udfc, UDFValue *out){
+	is_string(env, udfc, out);
+	if(out->lexemeValue == TrueSymbol(env)){
+		out->lexemeValue = FalseSymbol(env);
+	} else {
+		out->lexemeValue = TrueSymbol(env);
+	}
+}
+static void is_normalizedString(Environment *env, UDFContext *udfc, UDFValue *out){
+	Literal* value = UDF_get_nth_as_literal(env, udfc, 1);
+	if (value == NULL){
+		out->lexemeValue = FalseSymbol(env);
+	} else if (!Literal_check_datatype(value, NULL)){
+		out->lexemeValue = FalseSymbol(env);
+	} else {
+		out->lexemeValue = TrueSymbol(env);
+		//ret = Literal_check_value_against_regex(value, REGHEXBINARY);
+	}
+}
+
+static void is_not_normalizedString(Environment *env, UDFContext *udfc, UDFValue *out){
+	is_normalizedString(env, udfc, out);
+	if(out->lexemeValue == TrueSymbol(env)){
+		out->lexemeValue = FalseSymbol(env);
+	} else {
+		out->lexemeValue = TrueSymbol(env);
+	}
+}
+static void is_token(Environment *env, UDFContext *udfc, UDFValue *out){
+	Literal* value = UDF_get_nth_as_literal(env, udfc, 1);
+	if (value == NULL){
+		out->lexemeValue = FalseSymbol(env);
+	} else if (!Literal_check_datatype(value, NULL)){
+		out->lexemeValue = FalseSymbol(env);
+	} else {
+		out->lexemeValue = TrueSymbol(env);
+		//ret = Literal_check_value_against_regex(value, REGHEXBINARY);
+	}
+}
+static void is_not_token(Environment *env, UDFContext *udfc, UDFValue *out){
+	is_token(env, udfc, out);
+	if(out->lexemeValue == TrueSymbol(env)){
+		out->lexemeValue = FalseSymbol(env);
+	} else {
+		out->lexemeValue = TrueSymbol(env);
+	}
+}
+static void is_language(Environment *env, UDFContext *udfc, UDFValue *out){
+	Literal* value = UDF_get_nth_as_literal(env, udfc, 1);
+	if (value == NULL){
+		out->lexemeValue = FalseSymbol(env);
+	} else if (!Literal_check_datatype(value, NULL)){
+		out->lexemeValue = FalseSymbol(env);
+	} else {
+		out->lexemeValue = TrueSymbol(env);
+		//ret = Literal_check_value_against_regex(value, REGHEXBINARY);
+	}
+}
+static void is_not_language(Environment *env, UDFContext *udfc, UDFValue *out){
+	is_language(env, udfc, out);
+	if(out->lexemeValue == TrueSymbol(env)){
+		out->lexemeValue = FalseSymbol(env);
+	} else {
+		out->lexemeValue = TrueSymbol(env);
+	}
+}
+
+static void is_Name(Environment *env, UDFContext *udfc, UDFValue *out){
+	Literal* value = UDF_get_nth_as_literal(env, udfc, 1);
+	if (value == NULL){
+		out->lexemeValue = FalseSymbol(env);
+	} else if (!Literal_check_datatype(value, NULL)){
+		out->lexemeValue = FalseSymbol(env);
+	} else {
+		out->lexemeValue = TrueSymbol(env);
+		//ret = Literal_check_value_against_regex(value, REGHEXBINARY);
+	}
+}
+static void is_not_Name(Environment *env, UDFContext *udfc, UDFValue *out){
+	is_Name(env, udfc, out);
+	if(out->lexemeValue == TrueSymbol(env)){
+		out->lexemeValue = FalseSymbol(env);
+	} else {
+		out->lexemeValue = TrueSymbol(env);
+	}
+}
+
+static void is_NCName(Environment *env, UDFContext *udfc, UDFValue *out){
+	Literal* value = UDF_get_nth_as_literal(env, udfc, 1);
+	if (value == NULL){
+		out->lexemeValue = FalseSymbol(env);
+	} else if (!Literal_check_datatype(value, NULL)){
+		out->lexemeValue = FalseSymbol(env);
+	} else {
+		out->lexemeValue = TrueSymbol(env);
+		//ret = Literal_check_value_against_regex(value, REGHEXBINARY);
+	}
+}
+static void is_not_NCName(Environment *env, UDFContext *udfc, UDFValue *out){
+	is_NCName(env, udfc, out);
+	if(out->lexemeValue == TrueSymbol(env)){
+		out->lexemeValue = FalseSymbol(env);
+	} else {
+		out->lexemeValue = TrueSymbol(env);
+	}
+}
+
+static void is_NMTOKEN(Environment *env, UDFContext *udfc, UDFValue *out){
+	Literal* value = UDF_get_nth_as_literal(env, udfc, 1);
+	if (value == NULL){
+		out->lexemeValue = FalseSymbol(env);
+	} else if (!Literal_check_datatype(value, NULL)){
+		out->lexemeValue = FalseSymbol(env);
+	} else {
+		out->lexemeValue = TrueSymbol(env);
+		//ret = Literal_check_value_against_regex(value, REGHEXBINARY);
+	}
+}
+static void is_not_NMTOKEN(Environment *env, UDFContext *udfc, UDFValue *out){
+	is_NMTOKEN(env, udfc, out);
+	if(out->lexemeValue == TrueSymbol(env)){
+		out->lexemeValue = FalseSymbol(env);
+	} else {
+		out->lexemeValue = TrueSymbol(env);
+	}
 }

@@ -160,6 +160,12 @@
             "@type": "PositiveEntailmentTest",
 	    "entailment": ["http://www.w3.org/ns/entailment/RDF", "http://www.w3.org/ns/entailment/RDFS"]
 	}, {
+		"name": "data49",
+		"@type": "PositiveEntailment",
+		"purpose": "test function for is-literal-string and others",
+		"premise": "data49-premise.clp",
+		"query": "data-ok-conclusion.rifps"
+	}, {
 		"name": "data50",
 		"@type": "PositiveEntailment",
 		"purpose": "test function literal-not-identical",

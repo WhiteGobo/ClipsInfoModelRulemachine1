@@ -92,18 +92,18 @@ Func_CLIPSValueFromLiteralValue* get_literal_generator_from_datatype(Environment
 		return CLIPSValue_from_time;
 	} else if (MYTEST("string")){
 		return CLIPSValue_from_string;
-	//} else if (MYTEST("normalizedString")){
-	//	return CLIPSValue_from_string;
-	//} else if (MYTEST("token")){
-	//	return CLIPSValue_from_string;
-	//} else if (MYTEST("language")){
-	//	return CLIPSValue_from_string;
-	//} else if (MYTEST("Name")){
-	//	return CLIPSValue_from_string;
-	//} else if (MYTEST("NCName")){
-	//	return CLIPSValue_from_string;
-	//} else if (MYTEST("NMTOKEN")){
-	//	return CLIPSValue_from_string;
+	} else if (MYTEST("normalizedString")){
+		return CLIPSValue_from_string;
+	} else if (MYTEST("token")){
+		return CLIPSValue_from_string;
+	} else if (MYTEST("language")){
+		return CLIPSValue_from_string;
+	} else if (MYTEST("Name")){
+		return CLIPSValue_from_string;
+	} else if (MYTEST("NCName")){
+		return CLIPSValue_from_string;
+	} else if (MYTEST("NMTOKEN")){
+		return CLIPSValue_from_string;
 	//} else if (MYTEST("anyURI")){
 	//	return CLIPSValue_from_anyURI;
 	//} else if (MYTEST("base64Binary")){

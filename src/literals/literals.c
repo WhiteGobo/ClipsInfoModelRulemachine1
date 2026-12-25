@@ -219,9 +219,29 @@ Literal* Literal_cast(const Literal* orig, const char* datatype){
 
 
 bool Literal_check_datatype(const Literal* x, const char* datatype){
+	//TODO instead project to atomic type and then check facets
+	//as described in `https://www.w3.org/TR/xmlschema11-2/'`_
+	const char *atomic_datatype_literal;
 	if (x == NULL) return false;
-	if (datatype == NULL) return false;
-	return 0 == strcmp(x->suffix, datatype);
+	switch(x->t){
+		case LIT_INT_BNODE:
+		case LIT_EXT_URI:
+		case LIT_EXT_BNODE:
+			return false;
+		case LIT_EXT_TYPEDLITERAL:
+			atomic_datatype_literal = x->suffix;
+			break;
+		case LIT_EXT_LANGLITERAL:
+			atomic_datatype_literal = NULL;//XS:string
+			break;
+	}
+	if (datatype == NULL){
+	       	return atomic_datatype_literal == NULL;
+	} else if (atomic_datatype_literal == NULL){
+		return 0 == strcmp(_XS_string_, datatype);
+	} else {
+		return 0 == strcmp(atomic_datatype_literal, datatype);
+	}
 }
 
 
