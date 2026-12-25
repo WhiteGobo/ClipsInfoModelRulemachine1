@@ -134,6 +134,7 @@
 	;(Atom (op 24) (args TRUE))
 	(test (<http://www.w3.org/2007/rif-builtin-predicate#is-literal-anyURI>
 		(<http://www.w3.org/2001/XMLSchema#anyURI> "http://www.example.org"  )))
+
 	=>
 	(<http://white.gobo/ClipsInfoModelRulemachine1#import> "http://example.com/data-ok-import")
 )

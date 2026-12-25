@@ -17,6 +17,7 @@
 	(Atom (op 2) (args (gen-literal "Hello World!" "http://www.w3.org/2001/XMLSchema#string")))
 	(Atom (op 5) (args
 		(gen-literal "Hello World!\\u0040en" "http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral")))
+	(Atom (op 10) (args "\\'clips n3 needs double escaping\\'" (gen-literal "'clips n3 needs double escaping'")))
 )
 
 (defrule rule0
@@ -31,7 +32,7 @@
 
 	(test (eq TRUE (gen-literal "1" "http://www.w3.org/2001/XMLSchema#boolean")))
 	(test (eq FALSE (gen-literal "0" "http://www.w3.org/2001/XMLSchema#boolean")))
-
+	(Atom (op 10) (args ?x10 ?x10))
 	=>
 	(<http://white.gobo/ClipsInfoModelRulemachine1#import> "http://example.com/data-ok-import")
 )

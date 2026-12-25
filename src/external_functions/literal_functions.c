@@ -164,7 +164,7 @@ static void string_from_PlainLiteral(Environment *env, UDFContext *udfc, UDFValu
 	Literal *ret;
 	out->voidValue = VoidConstant(env);
 	value_lit = UDF_get_nth_as_literal(env, udfc, 1);
-	value = Literal_get_value(value_lit);
+	value = Literal_get_utf8_value(value_lit);
 	if (value == NULL){
 		fprintf(stderr, "PlainLiteral_from_string_lang failed(value)\n");
 		UDFThrowError(udfc);
