@@ -43,6 +43,7 @@
 	(Atom (op 17) (args TRUE $?))
 	(Atom (op 18) (args TRUE $?))
 	(Atom (op 19) (args TRUE $?))
+	(Atom (op 20) (args TRUE $?))
 	=>
 	(AssertAtom <http://example.com/ok>)
 )

@@ -6,6 +6,7 @@
 #include "helper.h"
 
 #include "namespace_XS.h"
+#include "namespace_RDF.h"
 #include "namespace_PRED.h"
 #include "namespace_FUNC.h"
 
@@ -83,6 +84,9 @@ static void is_NCName(Environment *env, UDFContext *udfc, UDFValue *out);
 static void is_not_NCName(Environment *env, UDFContext *udfc, UDFValue *out);
 static void is_NMTOKEN(Environment *env, UDFContext *udfc, UDFValue *out);
 static void is_not_NMTOKEN(Environment *env, UDFContext *udfc, UDFValue *out);
+
+static void is_XMLLiteral(Environment *env, UDFContext *udfc, UDFValue *out);
+static void is_not_XMLLiteral(Environment *env, UDFContext *udfc, UDFValue *out);
 
 const UDFDescription builtinFunctionList_IsLiteral[] = {
 	{"<"_PRED_is_literal_PlainLiteral_">", "b", 1, 1, "*",
@@ -227,6 +231,11 @@ const UDFDescription builtinFunctionList_IsLiteral[] = {
 	//	is_not_, "is_not_"},
 	{"<"_PRED_is_list_">", "b", 1, 1, "*",
 		is_list, "is_list"},
+
+	{"<"_PRED_is_literal_XMLLiteral_">", "b", 1, 1, "*",
+		is_XMLLiteral, "is_XMLLiteral"},
+	{"<"_PRED_is_literal_not_XMLLiteral_">", "b", 1, 1, "*",
+		is_not_XMLLiteral, "is_not_XMLLiteral"},
 	{NULL, NULL, 0,0, NULL, NULL, NULL},
 };
 
@@ -999,6 +1008,29 @@ static void is_NMTOKEN(Environment *env, UDFContext *udfc, UDFValue *out){
 
 static void is_not_NMTOKEN(Environment *env, UDFContext *udfc, UDFValue *out){
 	is_NMTOKEN(env, udfc, out);
+	if(out->lexemeValue == TrueSymbol(env)){
+		out->lexemeValue = FalseSymbol(env);
+	} else {
+		out->lexemeValue = TrueSymbol(env);
+	}
+}
+
+
+static void is_XMLLiteral(Environment *env, UDFContext *udfc, UDFValue *out){
+	Literal* value = UDF_get_nth_as_literal(env, udfc, 1);
+	if (value == NULL){
+		out->lexemeValue = FalseSymbol(env);
+	} else if (0 != strcmp(_RDF_XMLLiteral_, Literal_get_datatype(value))){
+		out->lexemeValue = FalseSymbol(env);
+	} else {
+		fprintf(stderr, "WARNING "
+				"is_XMLLiteral doesnt implemented checks\n");
+		out->lexemeValue = TrueSymbol(env);
+		//ret = Literal_check_value_against_regex(value, REGHEXBINARY);
+	}
+}
+static void is_not_XMLLiteral(Environment *env, UDFContext *udfc, UDFValue *out){
+	is_XMLLiteral(env, udfc, out);
 	if(out->lexemeValue == TrueSymbol(env)){
 		out->lexemeValue = FalseSymbol(env);
 	} else {
