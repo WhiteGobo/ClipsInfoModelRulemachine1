@@ -1,8 +1,8 @@
 #include "udfdescription.h"
 #include "literals.h"
 #include "ClipsInfoModelRulemachine1_list.h"
+#include "ClipsInfoModelRulemachine1_number.h"
 
-#include <regex.h>
 #include "helper.h"
 
 #include "namespace_XS.h"

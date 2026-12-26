@@ -2,6 +2,7 @@ set(libname ClipsInfoModelRulemachine1_number)
 
 add_library(${libname}
 	number.c
+	udf.c
 	ClipsInfoModelRulemachine1_number.h
 )
 

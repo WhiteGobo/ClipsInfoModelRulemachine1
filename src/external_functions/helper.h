@@ -54,20 +54,7 @@ struct s_RetExtractTruth{
 	bool value;
 };
 
-typedef struct s_RetGetNthAsInt {
-	int err;
-	int value;
-} RetGetNthAsInt;
-
-typedef struct s_RetGetNthAsNumber {
-	int err;
-	Number value;
-} RetGetNthAsNumber;
-
 struct s_RetExtractTruth extract_truth(Environment* env, UDFContext *udfc, unsigned n);
-RetGetNthAsInt UDF_get_nth_as_int(Environment*, UDFContext *udfc, unsigned n);
-Number UDF_get_nth_as_Number(Environment*, UDFContext *udfc, unsigned n);
-RetGetNthAsNumber UDF_get_nth_as_NumberX(Environment*, UDFContext *udfc, unsigned n);
 
 DateTime UDF_get_nth_as_DateTime(Environment*, UDFContext *udfc, unsigned n);
 Time UDF_get_nth_as_Time(Environment*, UDFContext *udfc, unsigned n);
