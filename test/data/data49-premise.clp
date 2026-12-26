@@ -18,6 +18,9 @@
 	(Atom (op 16) (args (<http://www.w3.org/2007/rif-builtin-predicate#is-literal-string> (<http://www.w3.org/2001/XMLSchema#string> 1))))
 	(Atom (op 17) (args (<http://www.w3.org/2007/rif-builtin-predicate#iri-string> <http://example.com/A> "http://example.com/A")))
 	;(Atom (op 17) (args (<http://www.w3.org/2007/rif-builtin-function#numeric-add> 1 1 )))
+	(Atom (op 18) (args (<http://www.w3.org/2007/rif-builtin-predicate#is-literal-XMLLiteral> "<br></br>^^http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral")))
+	(Atom (op 19) (args (<http://www.w3.org/2007/rif-builtin-predicate#is-literal-not-XMLLiteral> 1)))
+	(Atom (op 20) (args (<http://www.w3.org/2007/rif-builtin-predicate#is-literal-XMLLiteral> (<http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> "<br></br>"))))
 )
 
 (defrule rule0
@@ -37,6 +40,9 @@
 	(Atom (op 14) (args TRUE $?))
 	(Atom (op 15) (args TRUE $?))
 	(Atom (op 16) (args TRUE $?))
+	(Atom (op 17) (args TRUE $?))
+	(Atom (op 18) (args TRUE $?))
+	(Atom (op 19) (args TRUE $?))
 	=>
 	(AssertAtom <http://example.com/ok>)
 )
