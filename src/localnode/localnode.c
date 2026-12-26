@@ -1,4 +1,5 @@
 #include "ClipsInfoModelRulemachine1_localnode.h"
+#include <uuid/uuid.h>
 
 static Literal* try_Literal_new_localnode(Environment* env, const char* clipsname){
 	Literal* ret;
@@ -11,10 +12,13 @@ static Literal* try_Literal_new_localnode(Environment* env, const char* clipsnam
 	return Literal_from_CLIPSValue(env, cv);
 }
 
+
 Literal* Literal_new_localnode(Environment* env, const char* startvalue){
+	uuid_t id;
+	char uuid_str[UUID_STR_LEN];
 	Literal *ret;
 	char *clipsname;
-	clipsname = malloc(strlen(startvalue) + 10);
+	clipsname = malloc(strlen(startvalue) + 10 + UUID_STR_LEN);
 	sprintf(clipsname, "_:%s", startvalue);
 	ret = try_Literal_new_localnode(env, clipsname);
 	if (ret != NULL){
@@ -22,7 +26,10 @@ Literal* Literal_new_localnode(Environment* env, const char* startvalue){
 		return ret;
 	}
 	for(size_t i=0; i<1000; i++){
-		sprintf(clipsname, "_:%s_%d", startvalue, i);
+		uuid_generate_random(id);
+		uuid_unparse_lower(id, uuid_str);
+
+		sprintf(clipsname, "_:%s_%s", startvalue, uuid_str);
 		ret = try_Literal_new_localnode(env, clipsname);
 		if (ret != NULL){
 			free(clipsname);

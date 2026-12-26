@@ -17,4 +17,5 @@ target_link_libraries(${libname} PUBLIC
 
 target_link_libraries(${libname} PRIVATE
 	hashtable
+	uuid
 )
