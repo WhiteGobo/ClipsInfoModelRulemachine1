@@ -16,5 +16,5 @@ foreach(x IN ITEMS "00")
 		ARGS
 		"--test${x}"
 	)
-	set_property(TEST ${testname} PROPERTY LABELS "ClipsInfoMopelRulemachine1")
+	set_property(TEST ${testname} PROPERTY LABELS "ClipsInfoModelRulemachine1")
 endforeach()
