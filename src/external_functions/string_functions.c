@@ -234,7 +234,6 @@ static void substring(Environment *env, UDFContext *udfc, UDFValue *out){
 		return;
 	}
 	start = retgetnthasint.value;
-	fprintf(stderr, "\nsubstring start %d\n", start);
 	if (argcount >= 3){
 		retgetnthasint = UDF_get_nth_as_int(env, udfc, 3);
 		if(retgetnthasint.err != 0){

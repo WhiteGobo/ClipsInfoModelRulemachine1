@@ -106,7 +106,6 @@ char* CIMR1_string_substring_after(const char* source, const char* query){
 char* CIMR1_string_substring_before(const char* source, const char* query){
 	char* ret;
 	const int pos = CIMR1_string_position(source, query);
-	fprintf(stderr, "substring before: %d src %s query %s\n", pos, source, query);
 	if (pos < 0){
 		return NULL;
 	}
@@ -129,7 +128,6 @@ static int CIMR1_string_position(const char* source, const char* query){
 	const size_t source_length = strlen(source);
 	const size_t query_length = strlen(query);
 	for (int i = 0; i<source_length - query_length +1; i++){
-		fprintf(stderr, "qq %s\n", source + i);
 		diff = memcmp(source + i, query, query_length);
 		if(diff == 0){
 			return i;
